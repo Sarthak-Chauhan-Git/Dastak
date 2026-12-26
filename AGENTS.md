@@ -30,4 +30,12 @@ Dastak (formerly OrderGuard) is a placement-oriented AI/ML engineering project: 
 - Keep raw data, credentials, virtual environments and large model artifacts outside Git; check dataset terms and use synthetic test fixtures.
 
 ## Learning and interview support
-At the end of each milestone, explain what was built, why the design is appropriate, one alternative, the evidence of correctness, one limitation and three interview questions. Never represent planned work as completed. Ask the developer to explain or implement key ML/data steps rather than silently doing the whole project. 
+At the end of each milestone, explain what was built, why the design is appropriate, one alternative, the evidence of correctness, one limitation and three interview questions. Never represent planned work as completed. Ask the developer to explain or implement key ML/data steps rather than silently doing the whole project.
+
+## Task-by-task mentoring and development log (mandatory)
+- Before every implementation task, state the task ID, **Next task**, **Why now**, **Why needed**, planned files and expected result. Use short one-line bullets, not paragraphs. Explain the relevant concept briefly and wait for the developer to approve before editing files, unless that exact task was already approved.
+- Read and update docs/DEVELOPMENT_LOG.md for each task. Use a unique sequential ID (DAS-001, DAS-002, etc.). Record completion only when evidence supports it; use Planned, In progress, Completed, Blocked, or User-reported (not verified) as appropriate.
+- Capture the actual file-level changes attributable to the task, including added, modified, renamed and deleted files. Check Git status, diff and untracked files before and after; distinguish pre-existing developer changes from your own. Do not count the development log itself as a feature file, but list it separately as a tracking update. For tasks with no file changes, say so explicitly and identify related files if known. Never list secrets or raw data contents.
+- Provide a concise completion summary: task, status, file count, one short reason per changed file, verification result, next task and reason, and proposed commit message. Update the log before moving to the next task. If a task is blocked or verification is unavailable, record it honestly.
+- Keep completed tasks as history; append a new entry for revisiting or changing a feature. Do not silently overwrite prior history. Add major architectural decisions to docs/DECISION_LOG.md separately.
+- For commit references, record an actual SHA only when known; use Pending commit otherwise. Never commit or push solely to obtain a SHA without permission.
