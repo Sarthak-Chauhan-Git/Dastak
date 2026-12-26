@@ -1,0 +1,2 @@
+# Synthetic fixture (not real Olist data)
+Order A has two items, so total item price is 100 and freight 12; delivery on promised calendar date means late = 0. Order B has one item and arrives next day, so late = 1. Order C has one item and lacks an actual delivery timestamp, so late is unknown (blank in expected output). Produce exactly three unique rows; compare with expected_order_rollup.csv. Test an additional synthetic payment join separately to show no multiplication. These fixture timestamps are illustrative; they are not empirical data.

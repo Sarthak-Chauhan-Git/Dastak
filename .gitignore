@@ -1,0 +1,144 @@
+# ==========================================
+# DASTAK — Python AI/ML Project
+# ==========================================
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.conda/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+*.so
+
+# Build and distribution
+build/
+dist/
+.eggs/
+*.egg-info/
+*.egg
+wheels/
+pip-wheel-metadata/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+secrets/
+.streamlit/secrets.toml
+
+# IDE and editor settings
+.vscode/
+.idea/
+*.code-workspace
+*.swp
+*.swo
+
+# Jupyter and IPython
+.ipynb_checkpoints/
+.ipython/
+profile_default/
+
+# Testing and code quality
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pytype/
+.tox/
+.nox/
+.hypothesis/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Dataset directories
+/data/raw/**
+/data/interim/**
+/data/processed/**
+/data/external/**
+
+# Preserve dataset directory structure
+!/data/raw/.gitkeep
+!/data/interim/.gitkeep
+!/data/processed/.gitkeep
+!/data/external/.gitkeep
+
+# Trained model artifacts
+*.pkl
+*.pickle
+*.joblib
+*.onnx
+*.pt
+*.pth
+*.h5
+*.keras
+*.safetensors
+*.ckpt
+
+/models/**
+!/models/.gitkeep
+
+# Generated artifacts
+/artifacts/**
+!/artifacts/.gitkeep
+
+/checkpoints/**
+!/checkpoints/.gitkeep
+
+# Experiment tracking and MLOps
+mlruns/
+mlartifacts/
+mlflow.db
+wandb/
+lightning_logs/
+catboost_info/
+runs/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# Logs
+*.log
+/logs/**
+!/logs/.gitkeep
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.old
+temp/
+tmp/
+.cache/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Documentation build files
+docs/_build/
+site/
+
+# Docker local overrides
+docker-compose.override.yml
+
+# Node.js (future frontend)
+node_modules/
+.next/
+.nuxt/
+.vite/

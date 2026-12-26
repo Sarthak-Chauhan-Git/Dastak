@@ -1,0 +1,15 @@
+# Model card (template; no measurements yet)
+- Model name/version:
+- Intended use: approval-time late-delivery risk ranking
+- Non-intended use / limitations:
+- Dataset source, licence/terms and version:
+- Cohort / excluded rows / label definition:
+- Feature availability and leakage audit:
+- Training, validation, test dates and sizes:
+- Baselines and candidate model:
+- PR-AUC, precision, recall, F1, Brier score:
+- Daily review capacity and recall at capacity:
+- Error slices and calibration:
+- Explainability limitations:
+- Reproduction commands / environment:
+- API latency and monitoring:

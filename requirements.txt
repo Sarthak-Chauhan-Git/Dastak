@@ -1,0 +1,55 @@
+# Data processing
+numpy
+pandas
+scipy
+openpyxl
+pyarrow
+
+# Data visualization
+matplotlib
+seaborn
+plotly
+
+# Machine learning
+scikit-learn
+xgboost
+lightgbm
+imbalanced-learn
+optuna
+joblib
+
+# Explainable AI
+shap
+
+# Backend and API
+fastapi
+uvicorn
+pydantic
+python-multipart
+
+# Database
+sqlalchemy
+psycopg[binary]
+alembic
+
+# Interactive dashboard
+streamlit
+
+# Configuration and utilities
+python-dotenv
+pyyaml
+requests
+httpx
+tqdm
+
+# Experiment tracking
+mlflow
+
+# Jupyter notebooks
+jupyterlab
+ipykernel
+
+# Testing and code quality
+pytest
+pytest-cov
+ruff

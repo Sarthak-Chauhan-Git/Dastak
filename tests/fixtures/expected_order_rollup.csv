@@ -1,0 +1,4 @@
+order_id,item_count,total_price,total_freight,late
+A,2,100,12,0
+B,1,29,4,1
+C,1,15,3,
