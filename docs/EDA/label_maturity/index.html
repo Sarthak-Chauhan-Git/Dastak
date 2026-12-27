@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Dastak label maturity audit</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:40px auto;padding:0 20px;color:#20313b}
+h1,h2{color:#185e65} img{max-width:100%} table{border-collapse:collapse;font-size:13px}
+td,th{padding:6px;border-bottom:1px solid #ccd7dc} </style></head><body>
+<h1>Dastak · Label-maturity audit</h1>
+<p>Retrospective diagnostic for training and validation approvals only. Known labels in the
+extract are compared with labels delivered before each cohort cutoff. Unknown outcomes remain unknown.</p>
+<h2>Cohort counts and retention</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>orders</th>
+      <th>unknown</th>
+      <th>known</th>
+      <th>mature</th>
+      <th>known_after_cutoff</th>
+      <th>known_late</th>
+      <th>mature_late</th>
+      <th>known_late_rate</th>
+      <th>mature_late_rate</th>
+      <th>late_retained</th>
+      <th>ontime_retained</th>
+    </tr>
+    <tr>
+      <th>group</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>train</th>
+      <td>66476</td>
+      <td>2244</td>
+      <td>64232</td>
+      <td>60454</td>
+      <td>3778</td>
+      <td>5102</td>
+      <td>3607</td>
+      <td>7.94%</td>
+      <td>5.97%</td>
+      <td>70.70%</td>
+      <td>96.14%</td>
+    </tr>
+    <tr>
+      <th>validation</th>
+      <td>13844</td>
+      <td>265</td>
+      <td>13579</td>
+      <td>11195</td>
+      <td>2384</td>
+      <td>760</td>
+      <td>278</td>
+      <td>5.60%</td>
+      <td>2.48%</td>
+      <td>36.58%</td>
+      <td>85.16%</td>
+    </tr>
+  </tbody>
+</table>
+<p>Rates use known labels as the denominator. Retention is the fraction of each known class
+delivered before the cutoff. The training cutoff is 1 April; validation cutoff is 1 June 2018.</p>
+<img src="figures/late_rates.png" alt="Late rates by cohort">
+<img src="figures/retention.png" alt="Class-specific label retention">
+<h2>Monthly view</h2><img src="figures/monthly_rates.png" alt="Monthly late rates">
+<h2>Interpretation</h2><p>Delivery-based maturity can preferentially exclude late orders. Compare
+class-specific retention and the two rate definitions before attributing differences to drift.
+The extract lacks an outcome-recording timestamp and a verified snapshot time. Retrospective
+labels may be incomplete. The diagnostic does not change training eligibility or evaluate the test cohort.</p>
+<p>Training's late rate changes from 7.94% among known
+labels to 5.97% after filtering. Validation changes from
+5.60% to 2.48%.
+The validation cutoff retains 36.58% of known late
+orders and 85.16% of known on-time orders.</p>
+<p>Consider a fixed follow-up window and report censoring by approval period. Establish an
+observation horizon before final evaluation and keep future outcomes out of training.
+Equal follow-up can improve comparability, but outcomes still missing at the horizon remain censored.</p>
+</body></html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Dastak training EDA</title>
+<style>body{font:16px/1.55 system-ui,sans-serif;max-width:1000px;margin:40px auto;padding:0 22px;color:#20313b}
+h1,h2{color:#185e65} img{max-width:100%;height:auto} table{border-collapse:collapse;font-size:14px}
+td,th{padding:6px 12px;border-bottom:1px solid #ccd7dc;text-align:right} section{margin:32px 0}
+.note{background:#eef5f5;padding:14px;border-left:4px solid #287c83}</style></head><body>
+<h1>Dastak · Training exploratory analysis</h1>
+<p class="note">Mature training cohort only. Approvals before 1 April 2018 and labels
+available before that cutoff. Validation and test outcomes are excluded.</p>
+<section><h2>1. Cohort overview</h2><p>60,454 orders, 5.97% late.
+0 orders have no recorded items.</p><img src="figures/labels.png" alt="Label counts">
+<img src="figures/monthly.png" alt="Monthly mature training order counts"></section>
+<section><h2>2. Missingness</h2><img src="figures/missingness.png" alt="Missing feature percentages">
+<p>Zero-item orders have missing monetary totals for this analysis.</p><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>missing</th>
+      <th>percent</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>approval_lag_hours</th>
+      <td>0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>item_count</th>
+      <td>0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>total_price</th>
+      <td>0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>total_freight</th>
+      <td>0</td>
+      <td>0.0</td>
+    </tr>
+  </tbody>
+</table>
+<p>Missingness in the mature training cohort may differ from the full order population.</p></section>
+<section><h2>3. Distributions</h2><img src="figures/distributions.png" alt="Item and monetary distributions">
+<p>Price and freight use log(1 + value) for display. No observations were clipped.</p>
+<table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>count</th>
+      <th>mean</th>
+      <th>std</th>
+      <th>min</th>
+      <th>25%</th>
+      <th>50%</th>
+      <th>75%</th>
+      <th>99%</th>
+      <th>max</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>approval_lag_hours</th>
+      <td>60454.0</td>
+      <td>9.95</td>
+      <td>20.63</td>
+      <td>0.00</td>
+      <td>0.20</td>
+      <td>0.30</td>
+      <td>13.28</td>
+      <td>87.69</td>
+      <td>741.44</td>
+    </tr>
+    <tr>
+      <th>item_count</th>
+      <td>60454.0</td>
+      <td>1.14</td>
+      <td>0.54</td>
+      <td>1.00</td>
+      <td>1.00</td>
+      <td>1.00</td>
+      <td>1.00</td>
+      <td>3.00</td>
+      <td>21.00</td>
+    </tr>
+    <tr>
+      <th>total_price</th>
+      <td>60454.0</td>
+      <td>134.73</td>
+      <td>204.05</td>
+      <td>2.29</td>
+      <td>45.73</td>
+      <td>84.99</td>
+      <td>149.90</td>
+      <td>965.39</td>
+      <td>13440.00</td>
+    </tr>
+    <tr>
+      <th>total_freight</th>
+      <td>60454.0</td>
+      <td>21.85</td>
+      <td>19.36</td>
+      <td>0.00</td>
+      <td>13.93</td>
+      <td>16.50</td>
+      <td>23.38</td>
+      <td>95.74</td>
+      <td>1002.29</td>
+    </tr>
+  </tbody>
+</table></section>
+<section><h2>4. Potential outliers</h2><p>Flags use the 1.5 × IQR rule on observed training values.
+These values may be valid orders. No rows were removed.</p><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>lower_fence</th>
+      <th>upper_fence</th>
+      <th>flagged</th>
+      <th>flagged_pct</th>
+    </tr>
+    <tr>
+      <th>feature</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>approval_lag_hours</th>
+      <td>-19.41</td>
+      <td>32.90</td>
+      <td>6574</td>
+      <td>10.87</td>
+    </tr>
+    <tr>
+      <th>item_count</th>
+      <td>1.00</td>
+      <td>1.00</td>
+      <td>6097</td>
+      <td>10.09</td>
+    </tr>
+    <tr>
+      <th>total_price</th>
+      <td>-110.53</td>
+      <td>306.16</td>
+      <td>4737</td>
+      <td>7.84</td>
+    </tr>
+    <tr>
+      <th>total_freight</th>
+      <td>-0.24</td>
+      <td>37.56</td>
+      <td>5862</td>
+      <td>9.70</td>
+    </tr>
+  </tbody>
+</table></section>
+<section><h2>5. Relationships</h2><img src="figures/correlations.png" alt="Feature correlation heatmap">
+<p>Correlations use available pairs. They describe linear association and do not establish causation.</p></section>
+<section><h2>6. Preprocessing recommendations</h2><ul>
+<li>Late orders represent 5.97% of this cohort. Compare against a constant baseline and use precision-recall metrics.</li>
+<li>Median total price is 84.99; the 99th percentile is 965.39. Inspect the long tail before choosing a transformation.</li>
+<li>When item-count quartiles coincide, the IQR rule flags every count above one. Multi-item orders can be valid.</li>
+<li>Check missing item records in the full approved population before selecting an imputation rule.</li>
+<li>Fit imputers and scalers on training data only. Reuse them for later cohorts.</li>
+<li>Verify item availability at approval before using item aggregates as predictors.</li></ul>
+<p>Label maturity filtering can favor faster deliveries. Delivery time is a proxy for label availability.
+This simulated cohort does not represent all approved orders.</p></section>
+</body></html>

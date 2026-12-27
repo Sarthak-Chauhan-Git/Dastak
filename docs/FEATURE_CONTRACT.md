@@ -24,3 +24,15 @@ Actual delivery date, carrier handover time (if after approval), post-purchase r
 - Chronological split by approval time. Train labels must be mature by training cutoff; validation labels mature by evaluation cutoff. Fit imputer/encoder/scaler on training only.
 - Compare label coverage across cohorts and report test counts and dates.
 - Never tune or choose thresholds against the final holdout.
+
+## Promised lead audit — 2026-12-27
+
+The [Olist dataset page](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) identifies the source. A [published copy of the data dictionary](https://github.com/aduverger/olist/blob/master/data/README.md#olist_orders_dataset) describes the estimated delivery date as the estimate communicated at purchase. We treat it as available by approval, assuming the extract preserves the original promise. The extract does not provide revision history. Confirm this assumption before production use.
+
+`promised_lead_days` is the promised calendar date minus the approval calendar date. A missing promise stays missing for training-fitted imputation. A negative value is retained to represent an already-due promise. Actual delivery time and final status remain excluded from features.
+
+The mature training cohort contained 60,454 orders, with no missing promises or promises before the approval date. The observed lead ranged from 1 to 154 days. This check used training data only.
+
+The item dictionary lists prices, freight and shipping limits but provides no item creation timestamp. Item aggregates remain excluded from the benchmark until their approval-time availability is established.
+
+The [composition and geography audit](GEOGRAPHY_AUDIT.md) found complete state coverage in the mature training cohort, but seller assignment and location revision timing remain unverified. Keep these features excluded pending point-in-time evidence.

@@ -19,12 +19,12 @@ Each phase has a concrete definition of done. This is a target, not a binding pe
 - [ ] Create chronological split and record observation/label availability windows.
 
 ### Week 2
-- [ ] Establish baseline then compare a tree model (e.g. gradient-boosted trees).
-- [ ] Fit preprocessing and historical aggregates from information available at prediction time only.
-- [ ] Log PR-AUC / average precision, recall at a realistic daily review capacity, precision, F1 and Brier score; compare with baseline.
-- [ ] Calibrate if beneficial, selecting threshold/calibration only on validation data.
-- [ ] Produce feature attribution and assess error slices. Attribution is not proof of causation.
-- [ ] Freeze a versioned model artifact; keep the final test set untouched until final evaluation.
+- [x] Establish baseline then compare tree models. See [full-queue benchmark](FULL_QUEUE_BENCHMARK.md).
+- [x] Fit preprocessing on training data and use approval-time features. Historical aggregates remain deferred pending availability evidence.
+- [x] Record average precision, capacity recall, precision, threshold diagnostics and Brier. See [model card](MODEL_CARD.md).
+- [x] Assess calibration on validation and defer fitting a calibrator because of outcome-selection bias.
+- [x] Produce coefficient attribution and assess error slices. See [model card](MODEL_CARD.md).
+- [x] Freeze the versioned model and evaluate the held-out period under the [frozen policy](FROZEN_MODEL_POLICY.md).
 
 ### Week 3
 - [ ] Add FastAPI input/output schema, error handling and model version.

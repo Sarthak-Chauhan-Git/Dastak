@@ -1,0 +1,138 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Dastak full-queue benchmark</title><style>
+body{font:15px/1.5 system-ui,sans-serif;margin:32px;color:#20313b}
+table{border-collapse:collapse;font-size:12px}td,th{padding:6px;border-bottom:1px solid #ccd7dc}
+img{max-width:100%} .scroll{overflow-x:auto}</style></head><body>
+<h1>Dastak full-queue validation</h1><p>Run 20261227T150858504610Z. Daily capacity 20.
+Every validation approval is ranked. Outcomes are known only for valid deliveries before the cutoff.
+Conditional metrics may be biased by missing outcomes. No test outcomes were used.</p>
+<img src="comparison.png" alt="Observed yield and conditional recall by model">
+<div class="scroll"><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>fit_seconds</th>
+      <th>orders</th>
+      <th>known_outcomes</th>
+      <th>unknown_outcomes</th>
+      <th>outcome_coverage</th>
+      <th>known_late</th>
+      <th>daily_capacity</th>
+      <th>reviewed</th>
+      <th>reviewed_known</th>
+      <th>reviewed_unknown</th>
+      <th>reviewed_outcome_coverage</th>
+      <th>reviewed_known_late</th>
+      <th>observed_yield</th>
+      <th>conditional_precision</th>
+      <th>conditional_recall</th>
+      <th>known_average_precision</th>
+      <th>known_brier</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>logistic</td>
+      <td>0.17722</td>
+      <td>13844</td>
+      <td>11180</td>
+      <td>2664</td>
+      <td>0.80757</td>
+      <td>278</td>
+      <td>20</td>
+      <td>1160</td>
+      <td>912</td>
+      <td>248</td>
+      <td>0.78621</td>
+      <td>40</td>
+      <td>0.03448</td>
+      <td>0.04386</td>
+      <td>0.14388</td>
+      <td>0.03031</td>
+      <td>0.02575</td>
+    </tr>
+    <tr>
+      <td>random_forest</td>
+      <td>5.48614</td>
+      <td>13844</td>
+      <td>11180</td>
+      <td>2664</td>
+      <td>0.80757</td>
+      <td>278</td>
+      <td>20</td>
+      <td>1160</td>
+      <td>910</td>
+      <td>250</td>
+      <td>0.78448</td>
+      <td>33</td>
+      <td>0.02845</td>
+      <td>0.03626</td>
+      <td>0.11871</td>
+      <td>0.02728</td>
+      <td>0.02647</td>
+    </tr>
+    <tr>
+      <td>hist_gradient_boosting</td>
+      <td>0.73272</td>
+      <td>13844</td>
+      <td>11180</td>
+      <td>2664</td>
+      <td>0.80757</td>
+      <td>278</td>
+      <td>20</td>
+      <td>1160</td>
+      <td>921</td>
+      <td>239</td>
+      <td>0.79397</td>
+      <td>32</td>
+      <td>0.02759</td>
+      <td>0.03474</td>
+      <td>0.11511</td>
+      <td>0.02834</td>
+      <td>0.02685</td>
+    </tr>
+    <tr>
+      <td>decision_tree</td>
+      <td>0.40989</td>
+      <td>13844</td>
+      <td>11180</td>
+      <td>2664</td>
+      <td>0.80757</td>
+      <td>278</td>
+      <td>20</td>
+      <td>1160</td>
+      <td>907</td>
+      <td>253</td>
+      <td>0.78190</td>
+      <td>30</td>
+      <td>0.02586</td>
+      <td>0.03308</td>
+      <td>0.10791</td>
+      <td>0.02664</td>
+      <td>0.02686</td>
+    </tr>
+    <tr>
+      <td>constant</td>
+      <td>0.31477</td>
+      <td>13844</td>
+      <td>11180</td>
+      <td>2664</td>
+      <td>0.80757</td>
+      <td>278</td>
+      <td>20</td>
+      <td>1160</td>
+      <td>880</td>
+      <td>280</td>
+      <td>0.75862</td>
+      <td>25</td>
+      <td>0.02155</td>
+      <td>0.02841</td>
+      <td>0.08993</td>
+      <td>0.02487</td>
+      <td>0.02546</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>Observed yield is known late orders selected divided by all reviews. Conditional recall is
+known late orders selected divided by all known late orders. Average precision and Brier use
+known outcomes only. The constant model uses deterministic order-ID tie breaking.</p></body></html>

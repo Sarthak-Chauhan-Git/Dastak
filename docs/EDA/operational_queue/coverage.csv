@@ -1,0 +1,3 @@
+cohort,orders,late,on_time,after_cutoff,invalid,canceled_in_extract,unavailable_in_extract,other_unknown,review_slots
+train,66476,3607,56835,3778,12,357,558,1329,9036
+validation,13844,278,10902,2384,15,38,22,205,1160

@@ -1,0 +1,23 @@
+{
+  "run_utc": "20261227T153347428407Z",
+  "daily_capacity": 20,
+  "train_cutoff_exclusive": "2018-04-01",
+  "validation_cutoff_exclusive": "2018-06-01",
+  "probability_edges": [
+    0,
+    0.01,
+    0.02,
+    0.03,
+    0.05,
+    0.1,
+    0.2,
+    0.5,
+    1
+  ],
+  "threshold": 0.5,
+  "versions": {
+    "python": "3.13.9",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.10.0"
+  }
+}

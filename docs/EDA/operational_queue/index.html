@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Dastak operational coverage</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:40px auto;padding:0 20px;color:#20313b}
+table{border-collapse:collapse;font-size:13px}td,th{padding:6px;border-bottom:1px solid #ccd7dc}
+img{max-width:100%}h1,h2{color:#185e65}</style></head><body>
+<h1>Dastak · Full-queue coverage audit</h1><p>All approvals in the development periods,
+with up to 20 review slots per approval day. Outcome categories use each cohort's cutoff.
+Cancellation and unavailable statuses are retrospective extract values and lack event timestamps.</p>
+<h2>Counts</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>cohort</th>
+      <th>orders</th>
+      <th>late</th>
+      <th>on_time</th>
+      <th>after_cutoff</th>
+      <th>invalid</th>
+      <th>canceled_in_extract</th>
+      <th>unavailable_in_extract</th>
+      <th>other_unknown</th>
+      <th>review_slots</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>train</td>
+      <td>66476</td>
+      <td>3607</td>
+      <td>56835</td>
+      <td>3778</td>
+      <td>12</td>
+      <td>357</td>
+      <td>558</td>
+      <td>1329</td>
+      <td>9036</td>
+    </tr>
+    <tr>
+      <td>validation</td>
+      <td>13844</td>
+      <td>278</td>
+      <td>10902</td>
+      <td>2384</td>
+      <td>15</td>
+      <td>38</td>
+      <td>22</td>
+      <td>205</td>
+      <td>1160</td>
+    </tr>
+  </tbody>
+</table>
+<img src="figures/coverage.png" alt="Outcome coverage by cohort">
+<p>Review slots are capacity only. No model scores or full-queue performance metrics were computed.</p>
+<p>See <a href="../../OPERATIONAL_EVALUATION.md">the operational evaluation policy</a>.</p>
+</body></html>
