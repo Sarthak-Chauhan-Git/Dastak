@@ -36,7 +36,7 @@ One entry per task; short reasons only. Read with [roadmap](ROADMAP.md) and [dec
 | DAS-028 | Evaluate the frozen model on the holdout | Completed | 10 | 2026-12-27 |
 | DAS-029 | Write the ML pipeline learning guide | Completed | 1 | 2026-12-27 |
 | DAS-030 | Refresh public project documentation | Completed | 3 | 2026-12-28 |
-| DAS-031 | Prepare CI for existing unit tests | In progress | 1 | 2026-12-28 |
+| DAS-031 | Prepare CI for existing unit tests | Completed | 1 | 2026-12-28 |
 
 ## DAS-001 — Initial repository and Python environment
 
@@ -681,7 +681,7 @@ One entry per task; short reasons only. Read with [roadmap](ROADMAP.md) and [dec
 
 ## DAS-031 — Prepare CI for existing unit tests
 
-- **Status:** In progress (workflow proposed on review branch; remote run not yet verified).
+- **Status:** Completed on review branch; CI passed.
 - **Date:** 2026-12-28
 - **Why now:** The repository has a unit test suite but no runnable CI workflow.
 - **Why needed:** Catch regressions without accessing the database or raw data.
@@ -691,9 +691,9 @@ One entry per task; short reasons only. Read with [roadmap](ROADMAP.md) and [dec
 |---|---|---|
 | `.github/workflows/unit-tests.yml` | Added | Run existing unit tests in Python 3.13 on pull requests and main. |
 
-- **Verification:** Reviewed imports and workflow commands; CI execution pending. Local environment lacks pytest and psycopg. No test success claimed.
+- **Verification:** GitHub Actions unit tests completed successfully on commit `cf8a625b518a62ee3e51cd1991d27e857e6b31d3`: https://github.com/Sarthak-Chauhan-Git/Dastak/actions/runs/52287185978. Local environment lacked pytest and psycopg; no local run claimed.
 - **Commit:** Pending commit.
-- **Next task:** Verify remote CI, then build the FastAPI prediction endpoint.
+- **Next task:** Build the FastAPI prediction endpoint after review.
 
 ---
 
