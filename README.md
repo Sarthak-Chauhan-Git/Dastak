@@ -1,31 +1,74 @@
-# OrderGuard
-**Delivery risk prediction and prioritization for e-commerce operations**
+# Dastak (10तक)
 
-Status: planning / starter scaffold. No model, results or deployed service yet.
+**Delivery risk prediction for e-commerce operations**
 
-## Problem
-At order approval time, estimate the probability that an order will arrive after its promised delivery date. Rank active orders for manual review under a limited intervention budget. This portfolio project is a simulated decision-support system, not a production logistics service.
+I'm building Dastak to explore a practical question: if an operations team can only review a limited number of orders each day, how can it identify those most likely to arrive late?
 
-## First milestone (start here)
-1. Download [Olist Brazilian E-Commerce Public Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) individually; check its terms. Place raw CSVs into `data/raw/` locally; do not commit them.
-2. Inspect the orders and order-items tables. Write the ER diagram and document assumed table keys.
-3. Translate the synthetic fixture in `tests/fixtures/` into SQL inserts or import it. Create an order-level rollup in PostgreSQL; aggregate one-to-many tables before joining.
-4. Define the target and check against `expected_order_rollup.csv`. Unknown delivery outcome is not a negative label.
-5. Validate uniqueness, missing values, joins and timestamp availability. Document a chronological validation policy before model training.
+This is a portfolio ML engineering project using historical Olist data. It is a simulated decision-support system, not a live logistics service.
 
-See [roadmap](docs/ROADMAP.md), [feature contract](docs/FEATURE_CONTRACT.md), [architecture](docs/ARCHITECTURE.md), and [decision log](docs/DECISION_LOG.md).
+![Dastak project banner](docs/banner.svg)
 
-## Local setup (Windows PowerShell)
-Use Python 3.11 or 3.12 in a fresh environment, not your existing GPU environment.
+## Where the project stands
+
+- PostgreSQL ingestion, order-level rollups and data quality checks.
+- Approval-time feature contract and chronological train/validation splits.
+- Baseline and tree-model comparisons, calibration analysis and a frozen logistic regression model.
+- A held-out evaluation with a simulated daily review capacity.
+- Unit tests, experiment reports and a traceable development log.
+
+The prediction API, dashboard, monitoring and production deployment are still planned.
+
+## Pipeline
+
+```mermaid
+flowchart LR
+    A[Olist CSVs] --> B[PostgreSQL ingestion]
+    B --> C[Order-level features]
+    C --> D[Chronological training and validation]
+    D --> E[Frozen logistic model]
+    E --> F[Held-out daily review queue]
+    E -. planned .-> G[FastAPI]
+    G -. planned .-> H[Operations dashboard]
+```
+
+The prediction cutoff is order approval. Actual delivery times and final order status are not model inputs.
+
+## What the held-out experiment found
+
+The frozen model was evaluated on 18,961 historical approvals, with up to 20 reviews per day (1,725 review slots in total). There were 669 known late outcomes and 352 unknown outcomes.
+
+| Metric | Constant prior | Logistic model |
+| --- | ---: | ---: |
+| Known late orders selected | 35 | 90 |
+| Observed late yield per review slot | 2.03% | 5.22% |
+| Recall among known late orders | 5.23% | 13.45% |
+| Average precision (known outcomes) | 0.03595 | 0.06202 |
+
+These are historical, documented results. The model still misses most late orders; its scores are intended for ranking rather than calibrated probabilities. Unknown outcomes and the provisional observation cutoff limit interpretation. The experiment cannot establish whether human review actually prevents a delay.
+
+See the [model card](docs/MODEL_CARD.md), [frozen evaluation policy](docs/FROZEN_MODEL_POLICY.md) and [holdout metrics](docs/experiments/holdout_028/metrics.csv).
+
+## Local development
+
+The development environment uses Python 3.13.9 and PostgreSQL. Use a virtual environment and keep credentials in a local ignored `.env`.
+
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
+python -m pytest tests/unit
 ```
-Install PostgreSQL locally and fill your own environment values from `.env.example` when you add the database loader. Never commit real credentials. The starter intentionally does not implement any ML or database code; run commands and dependency locking will evolve with your implementation.
 
-## Reproducibility goals
-- Document setup, data provenance, feature definitions and dataset version.
-- Keep notebooks exploratory; move reusable code into src/orderguard.
-- Build the smallest working end-to-end path before adding extra frameworks.
-- Report measured metrics, split dates, support counts and limitations; never invent results.
+Download the [Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) after checking its terms; raw data stays outside Git. See [SQL setup](sql/README.md) and [baseline training](docs/BASELINE_TRAINING.md) for the research workflow.
+
+## Follow the build
+
+- [Roadmap](docs/ROADMAP.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Feature contract](docs/FEATURE_CONTRACT.md)
+- [Development log](docs/DEVELOPMENT_LOG.md)
+- [Decision log](docs/DECISION_LOG.md)
+
+I'm documenting not just the final model, but the choices behind it: data grain, time-safe features, evaluation and how a model's output translates into an operations decision.
+
+[Apache-2.0 license](LICENSE)

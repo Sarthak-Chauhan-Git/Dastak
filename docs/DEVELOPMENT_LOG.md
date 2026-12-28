@@ -35,6 +35,8 @@ One entry per task; short reasons only. Read with [roadmap](ROADMAP.md) and [dec
 | DAS-027 | Freeze logistic model and evaluation policy | Completed | 6 | 2026-12-27 |
 | DAS-028 | Evaluate the frozen model on the holdout | Completed | 10 | 2026-12-27 |
 | DAS-029 | Write the ML pipeline learning guide | Completed | 1 | 2026-12-27 |
+| DAS-030 | Refresh public project documentation | Completed | 3 | 2026-12-28 |
+| DAS-031 | Prepare CI for existing unit tests | In progress | 1 | 2026-12-28 |
 
 ## DAS-001 — Initial repository and Python environment
 
@@ -657,6 +659,41 @@ One entry per task; short reasons only. Read with [roadmap](ROADMAP.md) and [dec
 - **Commit:** Pending commit.
 - **Suggested commit:** `docs: add detailed ML pipeline learning guide`
 - **Next task:** Build the FastAPI prediction endpoint after approval to expose the frozen model to applications.
+
+## DAS-030 — Refresh public project documentation
+
+- **Status:** Completed on review branch; not merged.
+- **Date:** 2026-12-28
+- **Why now:** README still described the starter scaffold after model evaluation.
+- **Why needed:** Make project status and evidence accurate for readers.
+- **Feature files changed:** 3.
+
+| File | Action | Reason |
+|---|---|---|
+| `README.md` | Modified | Reflect current pipeline, holdout results and limitations. |
+| `docs/ARCHITECTURE.md` | Modified | Separate implemented code from planned services. |
+| `docs/banner.svg` | Added | Provide a simple project header. |
+
+- **Tracking update:** `docs/DEVELOPMENT_LOG.md`
+- **Verification:** Compared against model card, frozen policy, metrics CSV and source tree; no model rerun.
+- **Commit:** Pending commit.
+- **Next task:** Run existing unit tests in CI; no holdout tuning.
+
+## DAS-031 — Prepare CI for existing unit tests
+
+- **Status:** In progress (workflow proposed on review branch; remote run not yet verified).
+- **Date:** 2026-12-28
+- **Why now:** The repository has a unit test suite but no runnable CI workflow.
+- **Why needed:** Catch regressions without accessing the database or raw data.
+- **Feature files changed:** 1.
+
+| File | Action | Reason |
+|---|---|---|
+| `.github/workflows/unit-tests.yml` | Added | Run existing unit tests in Python 3.13 on pull requests and main. |
+
+- **Verification:** Reviewed imports and workflow commands; CI execution pending. Local environment lacks pytest and psycopg. No test success claimed.
+- **Commit:** Pending commit.
+- **Next task:** Verify remote CI, then build the FastAPI prediction endpoint.
 
 ---
 
