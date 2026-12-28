@@ -37,6 +37,7 @@ One entry per task; short reasons only. Read with [roadmap](ROADMAP.md) and [dec
 | DAS-029 | Write the ML pipeline learning guide | Completed | 1 | 2026-12-27 |
 | DAS-030 | Refresh public project documentation | Completed | 3 | 2026-12-28 |
 | DAS-031 | Prepare CI for existing unit tests | Completed | 1 | 2026-12-28 |
+| DAS-032 | Align frozen inference environment and scoring checks | In progress (review branch) | 6 | 2026-12-28 |
 
 ## DAS-001 — Initial repository and Python environment
 
@@ -694,6 +695,28 @@ One entry per task; short reasons only. Read with [roadmap](ROADMAP.md) and [dec
 - **Verification:** GitHub Actions unit tests completed successfully on commit `cf8a625b518a62ee3e51cd1991d27e857e6b31d3`: https://github.com/Sarthak-Chauhan-Git/Dastak/actions/runs/52287185978. Local environment lacked pytest and psycopg; no local run claimed.
 - **Commit:** Pending commit.
 - **Next task:** Build the FastAPI prediction endpoint after review.
+
+## DAS-032 — Align frozen inference environment and scoring checks
+
+- **Status:** Implemented on review branch; CI pending.
+- **Date:** 2026-12-28
+- **Why now:** An unpinned installation may be rejected by the frozen artifact loader.
+- **Why needed:** Verify an approval-time score in the exact recorded environment before building the API.
+- **Feature files changed:** 6.
+
+| File | Action | Reason |
+|---|---|---|
+| `requirements-inference.txt` | Added | Minimal scoring packages pinned to existing lock. |
+| `requirements-test.txt` | Added | Reproducible dataset-free unit-test environment. |
+| `README.md` | Modified | Explain pinned installation and comparator limitations. |
+| `docs/FROZEN_MODEL_POLICY.md` | Modified | Document how to match the frozen environment. |
+| `.github/workflows/unit-tests.yml` | Modified | Test the exact recorded runtime and package versions. |
+| `tests/unit/test_frozen_evaluation.py` | Modified | Check one approval-time score and reject environment drift. |
+
+- **Tracking update:** `docs/DEVELOPMENT_LOG.md`
+- **Verification:** Confirmed the report and lock agree on pandas, scikit-learn and joblib versions; CI will verify installation and synthetic tests. No historical artifact loaded, no holdout queried.
+- **Commit:** Pending commit.
+- **Next task:** Implement the FastAPI prediction endpoint after review; return a versioned ranking score, not a calibrated probability.
 
 ---
 

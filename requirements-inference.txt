@@ -1,0 +1,9 @@
+# Core local scoring environment; versions taken from requirements-lock.txt.
+# Use exactly Python 3.13.9 for the evaluated frozen artifact.
+-c requirements-lock.txt
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.10.0
+joblib==1.6.0
+threadpoolctl==3.8.0

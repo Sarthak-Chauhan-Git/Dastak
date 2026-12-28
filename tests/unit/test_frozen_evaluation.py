@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 
 from src.dastak import evaluate_holdout
-from src.dastak.models.frozen import load_frozen_model, save_frozen_model
+from src.dastak.models.frozen import INPUT_COLUMNS, load_frozen_model, save_frozen_model
 
 
 def training_orders():
@@ -69,3 +69,29 @@ def test_invalid_artifact_does_not_open_holdout(tmp_path, monkeypatch):
     assert evaluate_holdout.main(["--model-dir", str(tmp_path / "missing"),
                                   "--output-dir", str(tmp_path / "report")]) == 1
     assert not (tmp_path / "report").exists()
+
+
+def test_frozen_single_approval_ranking_score(tmp_path):
+    directory = tmp_path / "synthetic_model"
+    save_frozen_model(training_orders(), directory)
+    model, _ = load_frozen_model(directory)
+    approval = pd.DataFrame([{
+        "order_approved_at": "2018-06-01 10:00:00",
+        "order_purchase_timestamp": "2018-06-01 09:30:00",
+        "order_estimated_delivery_date": "2018-06-15",
+    }], columns=INPUT_COLUMNS)
+    assert list(model.classes_) == [0, 1]
+    scores = model.predict_proba(approval)
+    assert scores.shape == (1, 2)
+    assert 0 <= scores[0, 1] <= 1
+
+
+def test_frozen_rejects_environment_changes(tmp_path):
+    directory = tmp_path / "synthetic_model"
+    save_frozen_model(training_orders(), directory)
+    manifest_path = directory / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["versions"]["python"] = "mismatched"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    with pytest.raises(ValueError, match="environment versions"):
+        load_frozen_model(directory)

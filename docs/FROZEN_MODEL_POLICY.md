@@ -14,6 +14,12 @@ Rank all approvals in daily batches using the frozen score and ascending order I
 
 No model, feature, threshold or policy tuning uses the holdout. Missing outcomes and unequal follow-up can bias metrics. A daily batch assumes all arrivals for that day are available at review time. Historical outcomes cannot estimate the effect of intervention.
 
+## Reproduce the scoring environment
+
+The saved [holdout report](experiments/holdout_028/evaluation.json) records Python 3.13.9, pandas 3.1.2, scikit-learn 1.10.0 and joblib 1.6.0. These match the package versions in the committed lock snapshot. With that exact Python patch version, install `requirements-inference.txt` for local scoring or `requirements-test.txt` for the synthetic unit suite (both constrained by `requirements-lock.txt`). Do not weaken the artifact version checks to load a mismatched artifact.
+
+From the repository root, `python -m pytest tests/unit/test_frozen_evaluation.py -q` tests the freeze/load and single-approval score on synthetic rows. It does not validate the historical artifact or query the held-out database. API serving remains a future milestone.
+
 ## Commands
 
 Run from the repository root in PowerShell. The first command refuses an existing artifact directory. The second verifies the artifact and refuses an existing report directory before opening the holdout.
