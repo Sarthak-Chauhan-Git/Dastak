@@ -1,0 +1,37 @@
+name: Unit tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-24.04  # Python 3.13.9 is available for this runner
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.9'
+      - name: Install test dependencies
+        run: |
+          python -m pip install -r requirements-test.txt
+          python -m pip check
+      - name: Match the recorded frozen environment
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from src.dastak.models.frozen import versions
+          expected = json.loads(Path("docs/experiments/holdout_028/evaluation.json").read_text(encoding="utf-8"))["versions"]
+          actual = versions()
+          assert actual == expected, f"Frozen environment mismatch: {actual!r} != {expected!r}"
+          print(actual)
+          PY
+      - name: Run unit tests
+        run: python -m pytest tests/unit -q

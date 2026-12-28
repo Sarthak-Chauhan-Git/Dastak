@@ -35,6 +35,9 @@ One entry per task; short reasons only. Read with [roadmap](ROADMAP.md) and [dec
 | DAS-027 | Freeze logistic model and evaluation policy | Completed | 6 | 2026-12-27 |
 | DAS-028 | Evaluate the frozen model on the holdout | Completed | 10 | 2026-12-27 |
 | DAS-029 | Write the ML pipeline learning guide | Completed | 1 | 2026-12-27 |
+| DAS-030 | Refresh public project documentation | Completed | 3 | 2026-12-28 |
+| DAS-031 | Prepare CI for existing unit tests | Completed | 1 | 2026-12-28 |
+| DAS-032 | Align frozen inference environment and scoring checks | Completed (review branch) | 6 | 2026-12-28 |
 
 ## DAS-001 — Initial repository and Python environment
 
@@ -657,6 +660,63 @@ One entry per task; short reasons only. Read with [roadmap](ROADMAP.md) and [dec
 - **Commit:** Pending commit.
 - **Suggested commit:** `docs: add detailed ML pipeline learning guide`
 - **Next task:** Build the FastAPI prediction endpoint after approval to expose the frozen model to applications.
+
+## DAS-030 — Refresh public project documentation
+
+- **Status:** Completed on review branch; not merged.
+- **Date:** 2026-12-28
+- **Why now:** README still described the starter scaffold after model evaluation.
+- **Why needed:** Make project status and evidence accurate for readers.
+- **Feature files changed:** 3.
+
+| File | Action | Reason |
+|---|---|---|
+| `README.md` | Modified | Reflect current pipeline, holdout results and limitations. |
+| `docs/ARCHITECTURE.md` | Modified | Separate implemented code from planned services. |
+| `docs/banner.svg` | Added | Provide a simple project header. |
+
+- **Tracking update:** `docs/DEVELOPMENT_LOG.md`
+- **Verification:** Compared against model card, frozen policy, metrics CSV and source tree; no model rerun.
+- **Commit:** Pending commit.
+- **Next task:** Run existing unit tests in CI; no holdout tuning.
+
+## DAS-031 — Prepare CI for existing unit tests
+
+- **Status:** Completed on review branch; CI passed.
+- **Date:** 2026-12-28
+- **Why now:** The repository has a unit test suite but no runnable CI workflow.
+- **Why needed:** Catch regressions without accessing the database or raw data.
+- **Feature files changed:** 1.
+
+| File | Action | Reason |
+|---|---|---|
+| `.github/workflows/unit-tests.yml` | Added | Run existing unit tests in Python 3.13 on pull requests and main. |
+
+- **Verification:** GitHub Actions unit tests completed successfully on commit `cf8a625b518a62ee3e51cd1991d27e857e6b31d3`: https://github.com/Sarthak-Chauhan-Git/Dastak/actions/runs/52287185978. Local environment lacked pytest and psycopg; no local run claimed.
+- **Commit:** Pending commit.
+- **Next task:** Build the FastAPI prediction endpoint after review.
+
+## DAS-032 — Align frozen inference environment and scoring checks
+
+- **Status:** Completed on review branch; CI passed.
+- **Date:** 2026-12-28
+- **Why now:** An unpinned installation may be rejected by the frozen artifact loader.
+- **Why needed:** Verify an approval-time score in the exact recorded environment before building the API.
+- **Feature files changed:** 6.
+
+| File | Action | Reason |
+|---|---|---|
+| `requirements-inference.txt` | Added | Minimal scoring packages pinned to existing lock. |
+| `requirements-test.txt` | Added | Reproducible dataset-free unit-test environment. |
+| `README.md` | Modified | Explain pinned installation and comparator limitations. |
+| `docs/FROZEN_MODEL_POLICY.md` | Modified | Document how to match the frozen environment. |
+| `.github/workflows/unit-tests.yml` | Modified | Test the exact recorded runtime and package versions. |
+| `tests/unit/test_frozen_evaluation.py` | Modified | Check one approval-time score and reject environment drift. |
+
+- **Tracking update:** `docs/DEVELOPMENT_LOG.md`
+- **Verification:** Confirmed the report and lock agree on pandas, scikit-learn and joblib versions; First CI attempt failed because ubuntu-latest uses Ubuntu 26.04, for which Python 3.13.9 is unavailable. Pinned Ubuntu 24.04 after checking the Actions Python version manifest. [CI run 52302760627](https://github.com/Sarthak-Chauhan-Git/Dastak/actions/runs/52302760627) completed on `4d630e588db7e5145cd32aefabf66d883b66deef`: exact Python and three library versions matched, `pip check` reported no broken requirements, and all 55 unit tests passed. No historical artifact loaded, no holdout queried.
+- **Commits:** `eb82218f0ce64006076cf9f50f6996c5b240e480`, `4d630e588db7e5145cd32aefabf66d883b66deef`.
+- **Next task:** Implement the FastAPI prediction endpoint after review; return a versioned ranking score, not a calibrated probability.
 
 ---
 
