@@ -37,7 +37,7 @@ One entry per task; short reasons only. Read with [roadmap](ROADMAP.md) and [dec
 | DAS-029 | Write the ML pipeline learning guide | Completed | 1 | 2026-12-27 |
 | DAS-030 | Refresh public project documentation | Completed | 3 | 2026-12-28 |
 | DAS-031 | Prepare CI for existing unit tests | Completed | 1 | 2026-12-28 |
-| DAS-032 | Align frozen inference environment and scoring checks | In progress (review branch) | 6 | 2026-12-28 |
+| DAS-032 | Align frozen inference environment and scoring checks | Completed (review branch) | 6 | 2026-12-28 |
 
 ## DAS-001 — Initial repository and Python environment
 
@@ -698,7 +698,7 @@ One entry per task; short reasons only. Read with [roadmap](ROADMAP.md) and [dec
 
 ## DAS-032 — Align frozen inference environment and scoring checks
 
-- **Status:** Implemented on review branch; CI pending.
+- **Status:** Completed on review branch; CI passed.
 - **Date:** 2026-12-28
 - **Why now:** An unpinned installation may be rejected by the frozen artifact loader.
 - **Why needed:** Verify an approval-time score in the exact recorded environment before building the API.
@@ -714,8 +714,8 @@ One entry per task; short reasons only. Read with [roadmap](ROADMAP.md) and [dec
 | `tests/unit/test_frozen_evaluation.py` | Modified | Check one approval-time score and reject environment drift. |
 
 - **Tracking update:** `docs/DEVELOPMENT_LOG.md`
-- **Verification:** Confirmed the report and lock agree on pandas, scikit-learn and joblib versions; First CI attempt failed because ubuntu-latest uses Ubuntu 26.04, for which Python 3.13.9 is unavailable. Pinned Ubuntu 24.04 after checking the Actions Python version manifest; rerun pending. No historical artifact loaded, no holdout queried.
-- **Commit:** Pending commit.
+- **Verification:** Confirmed the report and lock agree on pandas, scikit-learn and joblib versions; First CI attempt failed because ubuntu-latest uses Ubuntu 26.04, for which Python 3.13.9 is unavailable. Pinned Ubuntu 24.04 after checking the Actions Python version manifest. [CI run 52302760627](https://github.com/Sarthak-Chauhan-Git/Dastak/actions/runs/52302760627) completed on `4d630e588db7e5145cd32aefabf66d883b66deef`: exact Python and three library versions matched, `pip check` reported no broken requirements, and all 55 unit tests passed. No historical artifact loaded, no holdout queried.
+- **Commits:** `eb82218f0ce64006076cf9f50f6996c5b240e480`, `4d630e588db7e5145cd32aefabf66d883b66deef`.
 - **Next task:** Implement the FastAPI prediction endpoint after review; return a versioned ranking score, not a calibrated probability.
 
 ---
