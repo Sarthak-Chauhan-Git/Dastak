@@ -714,7 +714,7 @@ One entry per task; short reasons only. Read with [roadmap](ROADMAP.md) and [dec
 | `tests/unit/test_frozen_evaluation.py` | Modified | Check one approval-time score and reject environment drift. |
 
 - **Tracking update:** `docs/DEVELOPMENT_LOG.md`
-- **Verification:** Confirmed the report and lock agree on pandas, scikit-learn and joblib versions; CI will verify installation and synthetic tests. No historical artifact loaded, no holdout queried.
+- **Verification:** Confirmed the report and lock agree on pandas, scikit-learn and joblib versions; First CI attempt failed because ubuntu-latest uses Ubuntu 26.04, for which Python 3.13.9 is unavailable. Pinned Ubuntu 24.04 after checking the Actions Python version manifest; rerun pending. No historical artifact loaded, no holdout queried.
 - **Commit:** Pending commit.
 - **Next task:** Implement the FastAPI prediction endpoint after review; return a versioned ranking score, not a calibrated probability.
 
