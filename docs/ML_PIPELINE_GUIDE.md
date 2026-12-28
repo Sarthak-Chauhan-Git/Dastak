@@ -1,3 +1,5 @@
+> Historical guide to the time-only baseline. For the current unified logistics workspace, see [architecture](ARCHITECTURE.md), [training](TRAINING_PIPELINE.md) and [dashboard](LOGISTICS_DASHBOARD.md).
+
 # Dastak ML pipeline — learning guide
 
 This guide follows the implementation from the original CSV files to a new order's risk score. It also explains why we made each decision and gives practice questions after every topic. Start at the beginning on your first read. The questions are useful for placement interviews as well.
@@ -426,7 +428,7 @@ The joblib file contains the fitted pipeline. The manifest records the model ver
 
 Logistic selected 90 known late orders compared with 35 for the constant baseline, about 2.57 times as many. It still missed 579 of the 669 known late orders. Of its 1,725 selections, 68 had unknown outcomes. The mean score on known outcomes was 6.23% against a 3.60% observed late rate. The results support a provisional ranking use, with limited calibration and uncertain real-world impact.
 
-See the [model card](MODEL_CARD.md), [frozen policy](FROZEN_MODEL_POLICY.md) and [visual holdout report](experiments/holdout_028/index.html).
+See the [model card](MODEL_CARD.md), [frozen policy](FROZEN_MODEL_POLICY.md) and [tabular holdout report](experiments/holdout_028/index.html).
 
 ### Questions to practice
 
@@ -437,7 +439,7 @@ See the [model card](MODEL_CARD.md), [frozen policy](FROZEN_MODEL_POLICY.md) and
 
 ## 13. Making a new prediction
 
-A new order requires approval time, purchase time and promised delivery date. It does not need a final status, actual delivery date or label. The model can score a supplied DataFrame without a database connection. A future API can fetch the inputs from PostgreSQL or receive them in a request.
+A new order requires approval time, purchase time and promised delivery date. It does not need a final status, actual delivery date or label. The model can score a supplied DataFrame without a database connection. The unified workspace also accepts geography, order and product inputs for the logistics candidates.
 
 From the project root, set the module path in PowerShell
 

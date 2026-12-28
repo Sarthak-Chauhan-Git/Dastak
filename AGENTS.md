@@ -1,19 +1,19 @@
 # Dastak — Agent guidance
 
 ## Mission
-Dastak (formerly OrderGuard) is a placement-oriented AI/ML engineering project: predict the risk of late delivery at order approval and prioritize orders within a limited manual-review budget. This is a simulated decision-support product, not a validated production logistics service. The developer is learning AI/ML engineering; the goal is understanding, not simply generating code.
+Dastak is a placement-oriented AI/ML engineering project: predict the risk of late delivery at order approval and prioritize orders within a limited manual-review budget. This is a simulated decision-support product, not a validated production logistics service. The developer is learning AI/ML engineering; the goal is understanding, not simply generating code.
 
 ## Before starting
 - Read README.md, docs/ROADMAP.md, docs/ARCHITECTURE.md, docs/FEATURE_CONTRACT.md and docs/DECISION_LOG.md.
 - Inspect the current working tree, branch and actual source layout; do not assume the scaffold has been implemented.
 - Identify the current milestone, scope, acceptance criteria and prerequisite knowledge.
 - Explain the approach and relevant ML/SQL concepts before a nontrivial implementation. Offer a small exercise or question for the developer to complete when appropriate.
-- Flag stale OrderGuard references or outdated setup instructions before changing them.
+- Flag stale architecture references or outdated setup instructions before changing them.
 
 ## Development workflow
 - Use Windows PowerShell and the repository's Python 3.13.9 .venv for local tasks; invoke Python via the selected interpreter, preferably python -m pip for package operations. Do not downgrade Python or replace the environment without agreement.
 - Implement one milestone at a time. Prefer a small, reproducible end-to-end path over speculative frameworks.
-- Use PostgreSQL for order-level data and aggregation, scikit-learn as the baseline, then justified tree models, FastAPI, Streamlit and MLflow according to the roadmap.
+- Use PostgreSQL for order-level data and aggregation, scikit-learn for model pipelines, and the unified Streamlit workspace for local scoring and review.
 - Keep notebooks exploratory; place reusable code in the actual src package and add tests alongside it.
 - Do not add dependencies, services, cloud resources, destructive commands, schema migrations against existing databases, secrets, or Git publishing operations without asking when these are not explicitly requested.
 - Keep changes reviewable. Show affected files, test results, limitations, and a suggested commit message. Do not fabricate tests, metrics, or deployment results.

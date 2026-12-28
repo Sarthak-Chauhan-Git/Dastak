@@ -1,2 +1,3 @@
-# Notebook plan
-01_data_audit.ipynb; 02_eda.ipynb; 03_model_experiments.ipynb. Production code goes under src/orderguard.
+# Notebooks
+
+Use notebooks for exploratory analysis only. Place reusable implementation in src/dastak and keep raw data and credentials outside Git. Current reproducible workflows are described in docs/TRAINING_PIPELINE.md.

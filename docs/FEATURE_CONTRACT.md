@@ -1,4 +1,4 @@
-# Feature and label contract (draft; verify with dataset)
+# Feature and label contract
 
 **Grain:** one row per approved order. **Prediction cutoff:** order_approved_at. Only approve-time known inputs can be used in inference or training. Historical features must use as-of logic; labels used for a historical seller rate must already have matured at the cutoff.
 
@@ -33,6 +33,16 @@ The [Olist dataset page](https://www.kaggle.com/datasets/olistbr/brazilian-ecomm
 
 The mature training cohort contained 60,454 orders, with no missing promises or promises before the approval date. The observed lead ranged from 1 to 154 days. This check used training data only.
 
-The item dictionary lists prices, freight and shipping limits but provides no item creation timestamp. Item aggregates remain excluded from the benchmark until their approval-time availability is established.
+The item dictionary lists prices, freight and shipping limits but provides no item creation timestamp. Item aggregates are included in the experimental logistics snapshot only; approval-time availability is unverified.
 
-The [composition and geography audit](GEOGRAPHY_AUDIT.md) found complete state coverage in the mature training cohort, but seller assignment and location revision timing remain unverified. Keep these features excluded pending point-in-time evidence.
+The [composition and geography audit](BASELINE_RESEARCH.md#geography_audit) found complete state coverage in the mature training cohort, but seller assignment and location revision timing remain unverified. The research snapshot includes these features under an explicit unverified timing assumption. Production use requires point-in-time evidence.
+
+## DAS-039 experimental logistics snapshot
+
+The separate `dastak_logistics` schema and feature view support an experimental
+time, geography, order and product feature set. Seller assignment, product
+attributes and location revision timing remain unverified. The snapshot is
+explicitly opt-in for research and does not change the frozen model contract.
+See [logistics dataset](LOGISTICS_DATASET.md) for definitions and split boundaries.
+
+See the [availability audit](INDEPENDENT_EVALUATION.md) for source evidence and unresolved timing assumptions.

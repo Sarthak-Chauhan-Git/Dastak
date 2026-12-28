@@ -19,20 +19,86 @@ The training audit found strong coverage and multi-seller orders. The extract la
 
 ## 2026-12-27 — Evaluate fixed follow-up windows
 
-**Proposed.** Use a 30-day window as a sensitivity analysis while retaining the current model policy. Fourteen days excludes many deliveries and 60 days leaves very few validation orders with complete follow-up. Fixed follow-up still selects orders delivered within the window. A longer validation period or an explicit gap is an alternative for evaluating longer horizons. See [the audit and proposal](FOLLOWUP_POLICY.md).
+**Proposed.** Use a 30-day window as a sensitivity analysis while retaining the current model policy. Fourteen days excludes many deliveries and 60 days leaves very few validation orders with complete follow-up. Fixed follow-up still selects orders delivered within the window. A longer validation period or an explicit gap is an alternative for evaluating longer horizons. See [the audit and proposal](BASELINE_RESEARCH.md#followup_policy).
 
 ## 2026-12-27 — Evaluate the full approval queue
 
-**Proposed.** Rank all approvals in a daily batch, with 20 review slots and deterministic ties. Report outcome coverage and conditional metrics separately. Ranking only labelled orders can overstate operational performance. An online queue is an alternative that requires review-time and cancellation-event data. See [the policy](OPERATIONAL_EVALUATION.md).
+**Proposed.** Rank all approvals in a daily batch, with 20 review slots and deterministic ties. Report outcome coverage and conditional metrics separately. Ranking only labelled orders can overstate operational performance. An online queue is an alternative that requires review-time and cancellation-event data. See [the policy](BASELINE_RESEARCH.md#operational_evaluation).
 
 ## 2026-12-27 — Retain logistic regression as the provisional candidate
 
-The full validation queue benchmark favored logistic regression on observed yield and known-outcome average precision. The constant prior had a lower Brier score. Keep logistic as the candidate for calibration and error analysis, with tree models as comparators. The fixed parameters, missing outcomes and repeated validation use limit the conclusion. See [the benchmark](FULL_QUEUE_BENCHMARK.md).
+The full validation queue benchmark favored logistic regression on observed yield and known-outcome average precision. The constant prior had a lower Brier score. Keep logistic as the candidate for calibration and error analysis, with tree models as comparators. The fixed parameters, missing outcomes and repeated validation use limit the conclusion. See [the benchmark](BASELINE_RESEARCH.md#full_queue_benchmark).
 
 ## 2026-12-27 — Use logistic scores provisionally for ranking
 
-Validation diagnostics show overprediction on known outcomes and zero known positives at a 0.5 threshold. Retain capacity-based ranking for the provisional candidate. Defer calibration until a separate chronological calibration and evaluation policy is available. Missing outcomes limit interpretation. See [the analysis](CALIBRATION_ANALYSIS.md).
+Validation diagnostics show overprediction on known outcomes and zero known positives at a 0.5 threshold. Retain capacity-based ranking for the provisional candidate. Defer calibration until a separate chronological calibration and evaluation policy is available. Missing outcomes limit interpretation. See [the analysis](BASELINE_RESEARCH.md#calibration_analysis).
 
 ## 2026-12-27 — Freeze logistic v1 and the held-out policy
 
 Freeze the training-only logistic pipeline and evaluate it against the training prior. Retaining the original fit preserves the validation comparison. The exclusive 2018-10-01 observation cutoff is provisional because the extract snapshot time is unverified. Refitting on training plus validation is an alternative that would change the evaluated model. See [the frozen policy](FROZEN_MODEL_POLICY.md).
+
+## 2026-12-28 - Separate experimental logistics snapshot
+
+Use a separate additive PostgreSQL schema for the candidate geography and
+product features. This preserves the frozen time-only pipeline. Seller
+assignment and product timing are unverified, so the prepared matrices are
+experimental. A production model requires point-in-time evidence. An
+alternative is to retain only verified time features, which limits the
+logistics relationships we can investigate.
+
+## 2026-12-28 - Training pipeline and outlier policy
+
+Fit preprocessing inside each chronological training fold. Preserve valid
+extreme orders, cap selected skewed numeric features using training quantiles,
+and retain cap indicators. Deleting extreme orders could discard important
+late cases. Compare an unclipped alternative during validation. Scale numeric
+features for regularized linear, neural and distance-based models, and skip
+scaling for trees.
+
+## 2026-12-28 - Provisional logistics model selection
+
+**Proposed.** Prefer logistics logistic regression for further evaluation. It
+selected 87 known late orders across 1,160 validation review slots, versus 40
+for frozen time-only logistic and 79 for histogram boosting. Random Forest
+had a slightly lower Brier score. The MLP had lower validation ranking quality
+in this fixed run and reached its iteration limit. Keep the current deployed
+artifact unchanged pending independent evaluation and feature-availability
+verification. See the logistics benchmark report for coverage and limitations.
+
+## 2026-12-28 - Experimental geography candidate
+
+DAS-042 found time plus geography led the reused validation queue with 90
+known late selections. Time plus customer state selected 82. Seller assignment
+and location timing remain unverified. Retain the geography model as a
+research preview and keep the deployed model unchanged. A customer-state-only
+model is a safer alternative if seller timing cannot be established. No fresh
+independent evaluation data is available locally.
+
+## 2026-12-28 - Consolidate the local workspace
+
+Use one Streamlit entrypoint that scores trusted local models directly. Retire the
+time-only HTTP service and its separate dashboard to reduce maintenance. The
+frozen time-only artifact remains a comparison candidate. A separate API could
+be introduced later if external clients need it. Remove the superseded v2
+prepared snapshot; retain raw sources, active v3 data and distinct experiment evidence.
+
+## 2026-12-28 - Require fresh independent evidence
+
+The existing Olist holdout was inspected during earlier development. Keep the
+geography model as a research preview and evaluate it on a separately collected
+cohort with documented point-in-time features. A guarded evaluator checks
+schema, dates, overlap and artifact hashes. These checks cannot establish
+independence on their own. See [the audit](INDEPENDENT_EVALUATION.md).
+
+## 2026-12-28 — Keep a robust-preprocessing logistic candidate separate
+
+The full logistic model extrapolated a 52-item order far outside the training
+count range and standardized rare missing-measurement flags into extreme
+values. Add training-fitted item-count clipping and preserve binary flags
+without scaling. The reconstructed example moved from 0.000477% to 33.27%,
+while validation ranking metrics were slightly lower (84 versus 87 known late
+orders selected; average precision 0.08872 versus 0.08940). Keep the candidate
+as an explicit experimental option instead of replacing the original model.
+Log-transforming counts and adding a separate operational warning are
+alternatives. A fresh independent cohort is still required; no score is
+hard-coded or claimed calibrated.

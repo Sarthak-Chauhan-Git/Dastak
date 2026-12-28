@@ -1,31 +1,34 @@
-# OrderGuard
-**Delivery risk prediction and prioritization for e-commerce operations**
+# Dastak (10तक)
 
-Status: planning / starter scaffold. No model, results or deployed service yet.
+A placement-oriented ML workspace for estimating late-delivery risk at order approval and prioritizing a limited daily review queue. This is a local research demonstration, not a validated logistics service.
 
-## Problem
-At order approval time, estimate the probability that an order will arrive after its promised delivery date. Rank active orders for manual review under a limited intervention budget. This portfolio project is a simulated decision-support system, not a production logistics service.
+## Run on Windows
 
-## First milestone (start here)
-1. Download [Olist Brazilian E-Commerce Public Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) individually; check its terms. Place raw CSVs into `data/raw/` locally; do not commit them.
-2. Inspect the orders and order-items tables. Write the ER diagram and document assumed table keys.
-3. Translate the synthetic fixture in `tests/fixtures/` into SQL inserts or import it. Create an order-level rollup in PostgreSQL; aggregate one-to-many tables before joining.
-4. Define the target and check against `expected_order_rollup.csv`. Unknown delivery outcome is not a negative label.
-5. Validate uniqueness, missing values, joins and timestamp availability. Document a chronological validation policy before model training.
+Use the existing Python 3.13.9 virtual environment from the repository root.
 
-See [roadmap](docs/ROADMAP.md), [feature contract](docs/FEATURE_CONTRACT.md), [architecture](docs/ARCHITECTURE.md), and [decision log](docs/DECISION_LOG.md).
+~~~powershell
+$env:PYTHONPATH = 'src;.'
+.\.venv\Scripts\python.exe -m streamlit run dashboard/app.py --server.address 127.0.0.1 --server.port 8511
+~~~
 
-## Local setup (Windows PowerShell)
-Use Python 3.11 or 3.12 in a fresh environment, not your existing GPU environment.
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-```
-Install PostgreSQL locally and fill your own environment values from `.env.example` when you add the database loader. Never commit real credentials. The starter intentionally does not implement any ML or database code; run commands and dependency locking will evolve with your implementation.
+Open http://127.0.0.1:8511. The app loads trusted local model artifacts and the local Olist geolocation CSV. See [workspace guide](docs/LOGISTICS_DASHBOARD.md) for the required files and input instructions.
 
-## Reproducibility goals
-- Document setup, data provenance, feature definitions and dataset version.
-- Keep notebooks exploratory; move reusable code into src/orderguard.
-- Build the smallest working end-to-end path before adding extra frameworks.
-- Report measured metrics, split dates, support counts and limitations; never invent results.
+If setting up a new environment, create .venv with Python 3.13.9 and install the project's requirements after reviewing them. Keep credentials in the local .env and raw datasets outside Git. PostgreSQL is used for ingestion and training preparation; the dashboard scores locally.
+
+## Current workflow
+
+Enter an order and its item/seller details or upload the itemized CSV template. Choose a saved model, inspect its score and daily rank, and use the review queue to filter, paginate, mark reviewed and export orders. The time + geography candidate is the default research preview. Other models use different feature sets.
+
+Scores are uncalibrated. Seller timing is unverified, ZIP distances are approximate and the data does not contain actual routes or terrain. The queue is session-only.
+
+## Develop and verify
+
+~~~powershell
+$env:PYTHONPATH = 'src;.'
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe -m ruff check .
+~~~
+
+Browse the [documentation index](docs/README.md). Read the [architecture](docs/ARCHITECTURE.md), [feature contract](docs/FEATURE_CONTRACT.md), [dataset guide](docs/LOGISTICS_DATASET.md), [training pipeline](docs/TRAINING_PIPELINE.md), [benchmark](docs/LOGISTICS_BENCHMARK.md) and [roadmap](docs/ROADMAP.md). Historical experiments and changes are recorded in the [decision log](docs/DECISION_LOG.md) and [development log](docs/DEVELOPMENT_LOG.md).
+
+License: Apache 2.0. Check the source dataset's own terms separately.

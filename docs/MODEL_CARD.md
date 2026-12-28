@@ -14,7 +14,7 @@ The local PostgreSQL data comes from the [Olist Brazilian E-Commerce dataset](ht
 
 Late means the actual delivery calendar date exceeds the promised date. Delivery time is used only for labels and maturity checks. Orders with unknown outcomes remain in the review queue and are excluded from binary metrics. Approval-time inputs exclude final status and delivery timestamps. See [the feature contract](FEATURE_CONTRACT.md) for assumptions and [the split policy](SPLIT_POLICY.md) for boundaries.
 
-Training used 60,442 orders before April 2018. Validation included 13,844 April–May approvals. The held-out period included 18,961 approvals. Reproduction commands are in the frozen policy. API latency and live monitoring have not been measured.
+Training used 60,442 orders before April 2018. Validation included 13,844 April–May approvals. The held-out period included 18,961 approvals. Reproduction commands are in the frozen policy. Live monitoring and production latency have not been measured.
 
 ## Held-out evaluation
 
@@ -32,7 +32,7 @@ The frozen artifact was evaluated on 18,961 approvals from 2018-06-01 to before 
 
 Logistic selected 1,657 known and 68 unknown outcomes. The mean score on known outcomes was 6.23%, against a 3.60% observed late rate. At 0.5 it found zero known late orders. Threshold precision is undefined because no known orders were predicted positive. Recall and F1 are zero. The ranking result is more useful for the stated queue. Calibration remains limited. Unknown outcomes can bias conditional metrics, and the constant baseline uses order-ID tie breaking. The daily batch assumes all arrivals for that day are available at review time.
 
-See the [visual holdout report](experiments/holdout_028/index.html), [metrics](experiments/holdout_028/metrics.csv) and [error slices](experiments/holdout_028/error_slices.csv). The holdout was used for final evaluation and must not be used to tune this version.
+See the [tabular holdout report](experiments/holdout_028/index.html), [metrics](experiments/holdout_028/metrics.csv) and [error slices](experiments/holdout_028/error_slices.csv). The holdout was used for final evaluation and must not be used to tune this version.
 
 ## Feature attribution
 

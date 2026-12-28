@@ -1,0 +1,4 @@
+order_reference,order_approved_at,order_purchase_timestamp,order_estimated_delivery_date,area
+demo-001,2026-12-28T12:00:00,2026-12-28T10:30:00,2027-01-05,East
+demo-002,2026-12-28T18:00:00,2026-12-28T12:00:00,2026-12-30,West
+demo-invalid,2026-12-28T09:00:00,2026-12-28T10:00:00,2027-01-05,East

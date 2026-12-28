@@ -35,6 +35,38 @@ One entry per task; short reasons only. Read with [roadmap](ROADMAP.md) and [dec
 | DAS-027 | Freeze logistic model and evaluation policy | Completed | 6 | 2026-12-27 |
 | DAS-028 | Evaluate the frozen model on the holdout | Completed | 10 | 2026-12-27 |
 | DAS-029 | Write the ML pipeline learning guide | Completed | 1 | 2026-12-27 |
+| DAS-030 | Build the FastAPI prediction service | Completed | 7 | 2026-12-28 |
+| DAS-031 | Build and launch the Streamlit explorer | Completed | 5 | 2026-12-28 |
+| DAS-032 | Simplify the dashboard prediction view | Completed | 3 | 2026-12-28 |
+| DAS-033 | Copy review dashboard and add light theme | Completed | 4 | 2026-12-28 |
+| DAS-034 | Add CSV scoring, queue controls and theme toggle | Completed | 7 | 2026-12-28 |
+| DAS-035 | Expand the review workspace | Completed | 6 | 2026-12-28 |
+| DAS-036 | Copy the polished dashboard and glass theme | Completed | 2 | 2026-12-28 |
+| DAS-037 | Streamline dashboard and paginate review queue | Completed | 6 | 2026-12-28 |
+| DAS-038 | Inspect all raw Olist tables | Completed | 0 | 2026-12-28 |
+| DAS-039 | Prepare experimental logistics training data | Completed | 10 | 2026-12-28 |
+| DAS-040 | Build leakage-aware training pipelines | Completed | 5 | 2026-12-28 |
+| DAS-041 | Train and compare logistics models | Completed | 4 | 2026-12-28 |
+| DAS-042 | Diagnose logistics features and calibration | Completed | 4 | 2026-12-28 |
+| DAS-043 | Build experimental logistics dashboard | Completed | 4 | 2026-12-28 |
+| DAS-044 | Freeze independently evaluated candidate | Blocked | 0 | 2026-12-28 |
+| DAS-045 | Launch logistics dashboard | Completed | 0 | 2026-12-28 |
+| DAS-046 | Unify logistics order workspace | Completed | 5 | 2026-12-28 |
+| DAS-047 | Consolidate unified workspace and remove legacy files | Completed | 29 | 2026-12-28 |
+| DAS-048 | Consolidate documentation | Completed | 19 | 2026-12-28 |
+| DAS-049 | Integrate supplied logo | Completed | 5 | 2026-12-28 |
+| DAS-050 | Audit availability and prepare independent evaluation | Blocked | 7 | 2026-12-28 |
+| DAS-051 | Remove previous model charts | Completed | 9 | 2026-12-28 |
+| DAS-052 | Consolidate dashboard entrypoint | Completed | 5 | 2026-12-28 |
+| DAS-053 | Selective dashboard redesign | Completed | 4 | 2026-12-28 |
+| DAS-054 | Implement responsive workspace design | Completed | 5 | 2026-12-28 |
+| DAS-055 | Fit desktop workspace and move feedback to popups | Completed | 4 | 2026-12-28 |
+| DAS-056 | Refine sidebar, queue and item entry | Completed | 5 | 2026-12-28 |
+| DAS-057 | Restore sidebar and animate logo control | Completed | 1 | 2026-12-28 |
+| DAS-058 | Compact metrics comparison | Completed | 1 | 2026-12-28 |
+| DAS-059 | Restore dark mode contrast | Completed | 1 | 2026-12-28 |
+| DAS-060 | Compact comparison and restore theme toggle | Completed | 3 | 2026-12-28 |
+| DAS-061 | Stabilize extreme-count logistic scoring | Completed | 10 | 2026-12-28 |
 
 ## DAS-001 — Initial repository and Python environment
 
@@ -657,6 +689,828 @@ One entry per task; short reasons only. Read with [roadmap](ROADMAP.md) and [dec
 - **Commit:** Pending commit.
 - **Suggested commit:** `docs: add detailed ML pipeline learning guide`
 - **Next task:** Build the FastAPI prediction endpoint after approval to expose the frozen model to applications.
+
+## DAS-030 — Build the FastAPI prediction service
+
+- **Status:** Completed.
+- **Date:** 2026-12-28.
+- **Why now:** The frozen model is ready for application integration.
+- **Why needed:** Provide validated HTTP predictions with model identity and readiness checks.
+- **Result:** Added `/health` and `/predict`. The service verifies and loads the local pipeline once at startup, returns a ranking score and rejects invalid inputs.
+- **Feature files changed:** 7.
+
+| File | Action | Reason |
+|---|---|---|
+| `api/main.py` | Added | Define the FastAPI lifespan, routes and readiness response. |
+| `api/schemas.py` | Added | Validate timestamps and define response models. |
+| `api/prediction.py` | Added | Load the trusted pipeline and score validated inputs. |
+| `tests/unit/test_api.py` | Added | Test successful requests, validation and unavailable models. |
+| `pytest.ini` | Added | Resolve the source package during test discovery. |
+| `docs/API_GUIDE.md` | Added | Document startup, requests and limitations. |
+| `docs/ROADMAP.md` | Modified | Mark the API schema and error handling milestone complete. |
+
+- **Tracking update:** `docs/DEVELOPMENT_LOG.md`
+- **Verification:** Pytest passed 56 tests, Ruff passed and `git diff --check` passed. A TestClient smoke check loaded the actual local artifact and returned HTTP 200 for health and prediction. No database query or model training was needed.
+- **Commit:** Pending commit.
+- **Suggested commit:** `feat: add FastAPI prediction service`
+- **Next task:** Build a Streamlit dashboard that calls the API so users can explore predictions.
+
+## DAS-031 — Build and launch the Streamlit explorer
+
+- **Status:** Completed.
+- **Date:** 2026-12-28.
+- **Why now:** The prediction API is ready for an interactive interface.
+- **Why needed:** Let users enter approval-time details and inspect ranking scores.
+- **Result:** Built a Streamlit single-order explorer with API readiness, input validation, score display and model version. Launched both services on localhost and verified a browser prediction.
+- **Feature files changed:** 5.
+
+| File | Action | Reason |
+|---|---|---|
+| `dashboard/app.py` | Added | Render the order form, service status and score. |
+| `dashboard/api_client.py` | Added | Call the prediction API with timeouts and error handling. |
+| `tests/unit/test_dashboard.py` | Added | Test the client and simulated Streamlit form. |
+| `docs/DASHBOARD_GUIDE.md` | Added | Explain startup, behavior and practice questions. |
+| `docs/ROADMAP.md` | Modified | Record the explorer and remaining dashboard work. |
+
+- **Tracking update:** `docs/DEVELOPMENT_LOG.md`
+- **Verification:** Pytest passed 59 tests, Ruff and `git diff --check` passed. Both local services reported ready. The browser displayed the dashboard and a successful prediction. No model retraining or database changes were made.
+- **Commit:** Pending commit.
+- **Suggested commit:** `feat: add Streamlit order risk explorer`
+- **Next task:** Add a daily review queue so users can compare multiple orders by score.
+
+---
+
+## DAS-032 — Simplify the dashboard prediction view
+
+- **Status:** Completed.
+- **Date:** 2026-12-28.
+- **Why now:** The explorer needs a compact layout for everyday use.
+- **Why needed:** Keep order inputs and prediction interpretation visible together.
+- **Result:** Removed the sidebar, compacted the form and displayed class, estimated probabilities and the How to use note after prediction.
+- **Feature files changed:** 3.
+
+| File | Action | Reason |
+|---|---|---|
+| `dashboard/app.py` | Modified | Compact the layout and clarify prediction output. |
+| `tests/unit/test_dashboard.py` | Modified | Verify both class messages, probability display and absence of sidebar content. |
+| `docs/DASHBOARD_GUIDE.md` | Modified | Describe the new layout and score interpretation. |
+
+- **Tracking update:** `docs/DEVELOPMENT_LOG.md`
+- **Verification:** Pytest passed 60 tests, Ruff and `git diff --check` passed. The local browser showed a successful prediction and both panels within the visible desktop viewport.
+- **Limitation:** Smaller screens may scroll. Probability estimates remain uncalibrated.
+- **Commit:** Pending commit.
+- **Suggested commit:** `feat: simplify dashboard prediction view`
+- **Next task:** Build a daily review queue so users can compare orders by risk.
+
+---
+
+## DAS-033 — Copy review dashboard and add light theme
+
+- **Status:** Completed.
+- **Date:** 2026-12-28.
+- **Why now:** The developer supplied a replacement review dashboard and theme.
+- **Why needed:** Present order scores and a session-based review queue in the requested light theme.
+- **Result:** Copied the supplied app unchanged and added the root Streamlit configuration.
+- **Feature files changed:** 4.
+
+| File | Action | Reason |
+|---|---|---|
+| `dashboard/app.py` | Modified | Copy the supplied order review workspace verbatim. |
+| `.streamlit/config.toml` | Added | Set the requested light theme and minimal toolbar. |
+| `tests/unit/test_dashboard.py` | Modified | Test scoring and queue ranking in the supplied interface. |
+| `docs/DASHBOARD_GUIDE.md` | Modified | Document the session queue and score interpretation. |
+
+- **Tracking update:** `docs/DEVELOPMENT_LOG.md`
+- **Verification:** The source and destination SHA-256 hashes match. Pytest passed 59 tests, Ruff passed and `git diff --check` passed. The new theme was not verified in a browser.
+- **Limitation:** The queue is session-local. Restart Streamlit to load the configuration if it is already running.
+- **Commit:** Pending commit.
+- **Suggested commit:** `feat: add order review workspace and light theme`
+- **Next task:** Verify the updated dashboard in a browser to check the theme and review workflow.
+
+---
+
+## DAS-034 — Add CSV scoring, queue controls and theme toggle
+
+- **Status:** Completed.
+- **Date:** 2026-12-28.
+- **Why now:** The order review workspace needs batch input and compact controls.
+- **Why needed:** Score multiple orders and compare daily priorities within one desktop view.
+- **Result:** Added CSV scoring with row errors, a right-side queue toggle, Top N selection, pagination and session light/dark styling.
+- **Feature files changed:** 7.
+
+| File | Action | Reason |
+|---|---|---|
+| `dashboard/app.py` | Modified | Render compact controls, themes, CSV input and the optional queue. |
+| `dashboard/queue.py` | Added | Validate and score rows, merge references and rank daily orders. |
+| `tests/unit/test_dashboard.py` | Modified | Verify the interface and toggles. |
+| `tests/unit/test_dashboard_queue.py` | Added | Test CSV validation, partial failures, ties and capacity. |
+| `tests/fixtures/dashboard_orders.csv` | Added | Provide synthetic valid and invalid batch examples. |
+| `docs/DASHBOARD_GUIDE.md` | Modified | Explain CSV format, themes, ranking and session limits. |
+| `docs/ROADMAP.md` | Modified | Record available queue features and remaining reporting work. |
+
+- **Tracking update:** `docs/DEVELOPMENT_LOG.md`
+- **Verification:** Pytest passed 62 tests, Ruff and `git diff --check` passed. Browser checks exercised both themes, the queue toggle, Top N and a synthetic CSV with two successes and one invalid row. The tested 774 × 686 viewport fit the populated view without page scrolling.
+- **Limitation:** Narrow screens or expanded errors may scroll. Scores are uncalibrated, and the queue is session-local. Batch requests run sequentially.
+- **Commit:** Pending commit.
+- **Suggested commit:** `feat: add CSV scoring and compact review controls`
+- **Next task:** Add aggregate review metrics and order explanations to complete the dashboard reporting scope.
+
+---
+
+## DAS-035 — Expand the review workspace
+
+- **Status:** Completed.
+- **Date:** 2026-12-28.
+- **Why now:** The sidebar limits order detail and filtering.
+- **Why needed:** Let reviewers inspect individual orders in a focused workspace.
+- **Result:** Added a right-edge pin, blurred review dialog, filters, search, order navigation and compact theme control. Area is optional metadata.
+- **Feature files changed:** 6.
+
+| File | Action | Reason |
+|---|---|---|
+| `dashboard/app.py` | Modified | Render the expanded dialog, detail card, controls and smaller theme button. |
+| `dashboard/queue.py` | Modified | Store area and timestamps, filter daily ranks and interpret scores. |
+| `tests/unit/test_dashboard.py` | Modified | Exercise dialog navigation and closing. |
+| `tests/unit/test_dashboard_queue.py` | Modified | Verify filters, class threshold and metadata isolation. |
+| `tests/fixtures/dashboard_orders.csv` | Modified | Add synthetic area values. |
+| `docs/DASHBOARD_GUIDE.md` | Modified | Explain the workspace and optional CSV area. |
+
+- **Tracking update:** `docs/DEVELOPMENT_LOG.md`
+- **Verification:** Pytest passed 63 tests, Ruff and `git diff --check` passed. Browser checks verified the dialog, navigation, search, area filter and both themes.
+- **Limitation:** Probability estimates remain uncalibrated. The 0.5 class threshold is informational. Smaller screens may scroll.
+- **Commit:** Pending commit.
+- **Suggested commit:** `feat: expand review workspace with filters and order details`
+- **Next task:** Add aggregate review metrics to summarize queue coverage and priorities.
+
+---
+
+## DAS-036 — Copy the polished dashboard and glass theme
+
+- **Status:** Completed.
+- **Date:** 2026-12-28.
+- **Why now:** The developer supplied a polished dashboard and theme.
+- **Why needed:** Separate styling from the workspace and provide the requested glass layout.
+- **Result:** Copied both supplied files unchanged. The queue module was left untouched.
+- **Feature files changed:** 2.
+
+| File | Action | Reason |
+|---|---|---|
+| `dashboard/app.py` | Modified | Use the supplied compact workspace and glass controls. |
+| `dashboard/theme.py` | Added | Provide the supplied theme, cursor and responsive styles. |
+
+- **Tracking update:** `docs/DEVELOPMENT_LOG.md`
+- **Verification:** Both file hashes match the supplied attachments. The `dashboard/queue.py` hash was unchanged. Pytest passed 63 tests, Ruff and `git diff --check` passed. Browser checks covered the desktop breakpoint, scoring, the dialog and dark mode.
+- **Limitation:** Desktop overflow is hidden by the supplied CSS. Unusually long content, browser zoom or errors may require a scrolling fallback.
+- **Commit:** Pending commit.
+- **Suggested commit:** `feat: add glass dashboard theme and compact layout`
+- **Next task:** Check overflow with long messages and browser zoom to preserve access to controls.
+
+---
+
+## DAS-037 - Streamline dashboard and paginate review queue
+
+- **Status:** Completed.
+- **Date:** 2026-12-28.
+- **Why now:** The developer reported crowded layouts, slow loading and a one-order queue.
+- **Why needed:** Make review work easier to scan and navigate on wide screens.
+- **Result:** Widen the layout, slide the queue in from the right, simplify visual effects and show multiple orders per page.
+- **Feature files changed:** 6.
+
+| File | Action | Reason |
+|---|---|---|
+| `dashboard/app.py` | Modified | Render a paginated order table with expandable details. |
+| `dashboard/theme.py` | Modified | Widen responsive layout, add entrance animation and refine the borderless cursor. |
+| `dashboard/queue.py` | Modified | Group daily ranks efficiently and add bounded pagination. |
+| `tests/unit/test_dashboard.py` | Modified | Verify table rendering and page navigation. |
+| `tests/unit/test_dashboard_queue.py` | Modified | Cover pagination boundaries. |
+| `docs/DASHBOARD_GUIDE.md` | Modified | Document the updated queue controls. |
+
+- **Tracking update:** `docs/DEVELOPMENT_LOG.md`.
+- **Verification:** 64 pytest tests passed, Ruff passed and git diff --check passed. Browser checks at 1917 x 917 verified a multi-order table and navigation to the next page.
+- **Limitation:** Loading latency was not benchmarked. CSV scoring still makes sequential API requests. Animation respects reduced-motion preferences.
+- **Commit:** Pending commit.
+- **Suggested commit:** `feat: paginate review queue and streamline dashboard styling`
+- **Next task:** Profile large CSV scoring to identify remaining latency.
+
+---
+
+## DAS-038 - Inspect all raw Olist tables
+
+- **Status:** Completed.
+- **Date:** 2026-12-28.
+- **Why now:** Assess whether the raw data supports logistics-aware predictions.
+- **Why needed:** Distinguish available geography and product fields from unverified or future information.
+- **Result:** Inspected all nine raw CSV schemas, null counts, key relationships and geographic coverage in memory. Checked order-level seller mapping and promised lead distribution.
+- **Feature files changed:** 0. Read-only analysis; no feature files changed.
+- **Related files:** `data/raw/`.
+- **Tracking update:** `docs/DEVELOPMENT_LOG.md`.
+- **Verification:** Read all nine CSVs with pandas; checked foreign-key matches, coordinate bounds and order-seller joins. 98,173 of 98,666 orders with items mapped all seller and customer prefixes to coordinate medians. No automated tests were run for this exploratory inspection.
+- **Limitation:** Seller locations are postal-prefix proxies. Point-in-time availability, road distance and actual warehouse locations remain unverified.
+- **Commit:** Pending commit.
+- **Suggested commit:** `docs: record raw dataset availability audit`
+- **Next task:** Audit point-in-time feature availability before a distance-aware experiment.
+
+---
+
+## DAS-039 - Prepare experimental logistics training data
+
+- **Status:** Completed.
+- **Date:** 2026-12-28.
+- **Why now:** The raw audit identified geographic and product candidates.
+- **Why needed:** Prepare reproducible order-level inputs for model comparisons.
+- **Result:** Loaded an additive local PostgreSQL snapshot, created feature views and prepared training-fitted matrices. No classifier was trained.
+- **Feature files changed:** 10.
+
+| File | Action | Reason |
+|---|---|---|
+| `sql/07_logistics_schema.sql` | Added | Define additive raw snapshot tables. |
+| `sql/08_logistics_features.sql` | Added | Aggregate ZIP coordinates and order features. |
+| `src/dastak/data/load_logistics.py` | Added | Load and verify the snapshot atomically. |
+| `src/dastak/data/prepare_logistics.py` | Added | Prepare chronological matrices and metadata. |
+| `src/dastak/features/logistics.py` | Added | Define feature allowlists and preprocessing. |
+| `tests/unit/test_logistics_features.py` | Added | Test feature boundaries and train-only fitting. |
+| `tests/integration/03_logistics_quality.sql` | Added | Check order counts, item totals and geography. |
+| `docs/LOGISTICS_DATASET.md` | Added | Explain preparation, limitations and commands. |
+| `docs/FEATURE_CONTRACT.md` | Modified | Mark the snapshot as experimental. |
+| `docs/DECISION_LOG.md` | Modified | Record the separate schema decision. |
+
+- **Tracking update:** `docs/DEVELOPMENT_LOG.md`.
+- **Verification:** Loaded the local snapshot and verified a repeat load. SQL quality checks returned zero errors. Prepared and reloaded 60,442 training rows and 13,844 validation rows with 117 features. Validation has 11,180 known labels. Ruff and git diff --check passed. Pytest: 66 passed, one unrelated dashboard test failed because it expects d-queue-table while the existing app uses d-table.
+- **Limitation:** Seller assignment and product timing are unverified. The prepared matrices are for experimental use. Raw payments and reviews were excluded.
+- **Commit:** Pending commit.
+- **Suggested commit:** `feat: prepare logistics feature dataset and preprocessing`
+- **Next task:** Compare baseline and tree models on the prepared validation cohort.
+
+---
+
+## DAS-040 - Build leakage-aware training pipelines
+
+- **Status:** Completed.
+- **Date:** 2026-12-28.
+- **Why now:** DAS-039 prepared the experimental logistics snapshot.
+- **Why needed:** Model candidates need consistent, fold-fitted preprocessing and maturity checks.
+- **Result:** Built scaled and tree pipelines, temporal fold helpers and quality reports. Prepared training and validation artifacts without fitting a classifier.
+- **Feature files changed:** 5.
+
+| File | Action | Reason |
+|---|---|---|
+| `src/dastak/features/training_pipeline.py` | Added | Build cloneable feature, clipping, imputation, encoding and scaling steps. |
+| `src/dastak/data/prepare_training_pipeline.py` | Added | Split by maturity, prepare profiles and report data quality. |
+| `tests/unit/test_training_pipeline.py` | Added | Test leakage boundaries, clipping and temporal folds. |
+| `docs/TRAINING_PIPELINE.md` | Added | Explain preprocessing and training usage. |
+| `docs/DECISION_LOG.md` | Modified | Record scaling and outlier policy. |
+
+- **Tracking update:** `docs/DEVELOPMENT_LOG.md`.
+- **Verification:** Prepared and reloaded 60,442 training and 13,844 validation rows, each with 123 features per profile. Matrix values matched the fitted pipelines and were finite. Eight new tests passed. Full pytest: 74 passed and one pre-existing dashboard test failed on a table-class mismatch. Ruff and git diff --check passed.
+- **Limitation:** Seller and product snapshot timing remains unverified. Label availability uses delivery time as a proxy. Valid extreme rows are retained with selected values capped.
+- **Commit:** Pending commit.
+- **Suggested commit:** `feat: build leakage-aware training preprocessing pipelines`
+- **Next task:** DAS-041 - Train and compare models using raw inputs and fold-fitted pipelines.
+
+---
+
+## DAS-041 - Train and compare logistics models
+
+- **Status:** Completed.
+- **Date:** 2026-12-28.
+- **Why now:** The training pipelines and chronological inputs are ready.
+- **Why needed:** Identify a strong candidate for the daily review queue.
+- **Result:** Trained logistic regression, Random Forest, histogram gradient boosting and MLP. Compared against a constant prior and frozen time-only model.
+- **Feature files changed:** 4.
+
+| File | Action | Reason |
+|---|---|---|
+| `src/dastak/benchmark_logistics.py` | Added | Train candidates, validate inputs and save reproducible metrics. |
+| `tests/unit/test_logistics_benchmark.py` | Added | Check candidate profiles and input maturity. |
+| `docs/LOGISTICS_BENCHMARK.md` | Added | Report results, reproduction and limitations. |
+| `docs/DECISION_LOG.md` | Modified | Record the provisional model recommendation. |
+
+- **Tracking update:** `docs/DEVELOPMENT_LOG.md`.
+- **Verification:** Saved pipelines reproduced sample predictions and all saved scores reproduced queue metrics. Two new tests passed. Full pytest: 76 passed, one pre-existing dashboard table-class test failed. Ruff and git diff --check passed.
+- **Limitation:** Validation was reused, 2,664 outcomes are unknown, and seller/product timing remains unverified. MLP reached its 40-epoch limit. No model was deployed.
+- **Commit:** Pending commit.
+- **Suggested commit:** `feat: benchmark logistics models on the validation queue`
+- **Next task:** Run feature ablations and calibration diagnostics before freezing a candidate.
+
+---
+
+## DAS-042 - Diagnose logistics features and calibration
+
+- **Status:** Completed.
+- **Date:** 2026-12-28.
+- **Why now:** The initial logistics model improved validation ranking.
+- **Why needed:** Separate feature contributions and assess score reliability.
+- **Result:** Compared six feature sets, tested temporal sigmoid calibration and audited outcome coverage. Saved an experimental geography candidate.
+- **Feature files changed:** 4.
+
+| File | Action | Reason |
+|---|---|---|
+| `src/dastak/diagnose_logistics.py` | Added | Run ablations, paired day bootstrap and calibration diagnostics. |
+| `tests/unit/test_logistics_diagnostics.py` | Added | Test feature exclusion, bootstrap and calibration boundaries. |
+| `docs/LOGISTICS_DIAGNOSTICS.md` | Added | Record measured results and availability limits. |
+| `docs/DECISION_LOG.md` | Modified | Record the provisional geography candidate decision. |
+
+- **Tracking update:** `docs/DEVELOPMENT_LOG.md`.
+- **Verification:** Three targeted tests and Ruff passed. Diagnostics ran on the development cohorts. Time plus geography found 90 known late orders across 1,160 slots. The full model found 87.
+- **Limitation:** Seller assignment timing is unverified. Calibration was tested on the full model, and no independent fresh dataset was available for final freezing.
+- **Commit:** Pending commit.
+- **Suggested commit:** `feat: diagnose logistics feature contributions and calibration`
+- **Next task:** Build an explicitly experimental dashboard preview for the geography candidate.
+
+---
+
+## DAS-043 - Build experimental logistics dashboard
+
+- **Status:** Completed.
+- **Date:** 2026-12-28.
+- **Why now:** DAS-042 identified a promising geography candidate.
+- **Why needed:** Demonstrate the new inputs and review workflow locally.
+- **Result:** Added an experimental Streamlit workspace with assessment, CSV scoring, queue and model insights.
+- **Feature files changed:** 4.
+
+| File | Action | Reason |
+|---|---|---|
+| `dashboard/logistics_preview.py` | Added | Validate inputs, calculate ZIP distances and rank orders. |
+| `dashboard/logistics_app.py` | Added | Present the local experimental workspace. |
+| `tests/unit/test_logistics_preview.py` | Added | Test geographic inputs and queue behavior. |
+| `docs/LOGISTICS_DASHBOARD.md` | Added | Explain launch steps and limitations. |
+
+- **Tracking update:** `docs/DEVELOPMENT_LOG.md`.
+- **Verification:** Assessment, queue and insights passed Streamlit smoke checks. The preview started on port 8502. Full pytest: 82 passed and one pre-existing dashboard test failed on a table-class mismatch. Ruff and git diff --check passed.
+- **Limitation:** Single-seller preview, unverified seller timing and uncalibrated scores. The production API and existing dashboard are unchanged.
+- **Commit:** Pending commit.
+- **Suggested commit:** `feat: add experimental logistics dashboard`
+- **Next task:** Obtain independent evaluation data and approval-time source evidence.
+
+---
+
+## DAS-044 - Freeze independently evaluated candidate
+
+- **Status:** Blocked.
+- **Date:** 2026-12-28.
+- **Why now:** The user requested final freezing after independent evaluation.
+- **Why needed:** Reused validation results cannot establish independent performance.
+- **Result:** No fresh independent dataset or seller-assignment timestamps were available. No production freeze or deployment was performed.
+- **Feature files changed:** 0. Only this tracking entry was added.
+- **Related unchanged files:** `docs/LOGISTICS_DIAGNOSTICS.md`, `docs/LOGISTICS_DASHBOARD.md`.
+- **Tracking update:** `docs/DEVELOPMENT_LOG.md`.
+- **Verification:** Existing data inventory and feature contract reviewed. Independent evaluation was unavailable.
+- **Commit:** Pending commit.
+- **Next task:** Evaluate on a genuinely independent period and verify point-in-time feature availability.
+
+---
+
+## DAS-045 - Launch logistics dashboard
+
+- **Status:** Completed.
+- **Date:** 2026-12-28.
+- **Why now:** The developer requested the dashboard be run.
+- **Why needed:** Make the existing geography preview accessible locally.
+- **Result:** Started the existing Streamlit preview at http://127.0.0.1:8510.
+- **Feature files changed:** 0. The existing dashboard was reused.
+- **Related unchanged files:** `dashboard/logistics_app.py`, `dashboard/logistics_preview.py`.
+- **Tracking update:** `docs/DEVELOPMENT_LOG.md`.
+- **Verification:** Port 8502 was unavailable. Port 8510 returned HTTP 200 and
+  the Streamlit health response `ok`.
+- **Commit:** Pending commit.
+- **Suggested commit:** `docs: record logistics dashboard launch`
+- **Next task:** Verify approval-time seller availability before production promotion.
+
+---
+
+## DAS-046 - Unify logistics order workspace
+
+- **Status:** Completed.
+- **Date:** 2026-12-28
+- **Why now:** The developer requested one app for all available order inputs and review functions.
+- **Why needed:** Keep scoring, batch input, model selection and queue review in one workspace.
+- **Result:** Unified itemized entry, CSV scoring, model selection, paginated review queue, filters, export and model insights at the existing preview entrypoint.
+- **Feature files changed:** 5.
+
+| File | Action | Reason |
+|---|---|---|
+| `dashboard/logistics_app.py` | Modified | Combine the order form, batch scoring and queue in one app. |
+| `dashboard/unified_orders.py` | Added | Validate and aggregate item inputs, parse CSV and score orders. |
+| `dashboard/unified_models.py` | Added | Load the available local model candidates consistently. |
+| `tests/unit/test_unified_orders.py` | Added | Test aggregation, validation and CSV scoring. |
+| `docs/LOGISTICS_DASHBOARD.md` | Modified | Document launch, fields, CSV format and limitations. |
+
+- **Tracking update:** `docs/DEVELOPMENT_LOG.md`.
+- **Verification:** Six targeted tests passed. Streamlit smoke checks covered model switching, queue and insights. All six saved models scored a synthetic order. Full pytest had 85 passed and one pre-existing legacy dashboard table-class mismatch. Ruff and git diff --check passed.
+- **Limitation:** Research preview with model-dependent inputs and uncalibrated scores. The legacy dashboard and API remain unchanged.
+- **Commit:** Pending commit.
+- **Suggested commit:** `feat: unify logistics scoring and review workspace`
+- **Next task:** Verify seller availability at approval and evaluate on independent data before production promotion.
+
+---
+
+## DAS-047 - Consolidate unified workspace and remove legacy files
+
+- **Status:** Completed.
+- **Date:** 2026-12-28.
+- **Why now:** The unified workspace supersedes the separate time-only dashboard and API.
+- **Why needed:** Keep one launch path and remove the unused v2 snapshot.
+- **Result:** Consolidated current guidance, retired the legacy interface and v2 preparation entrypoint, and preserved active models, raw sources and distinct experiment evidence.
+- **Feature files changed:** 29. Six generated data files were also removed.
+
+| File | Action | Reason |
+|---|---|---|
+| `AGENTS.md` | Modified | Align workspace guidance with the current architecture. |
+| `README.md` | Modified | Replace scaffold setup with the unified launch and verification steps. |
+| `docs/ARCHITECTURE.md` | Modified | Describe direct local scoring and the data flow. |
+| `docs/DECISION_LOG.md` | Modified | Record the consolidation decision and alternative. |
+| `docs/FEATURE_CONTRACT.md` | Modified | Clarify experimental feature availability. |
+| `docs/ML_PIPELINE_GUIDE.md` | Modified | Identify the historical baseline guide and link current workflows. |
+| `docs/MODEL_CARD.md` | Modified | Remove obsolete API performance wording. |
+| `docs/ROADMAP.md` | Modified | Record completed work and remaining research milestones. |
+| `docs/LOGISTICS_DATASET.md` | Modified | Document the active v3 snapshot and preparation. |
+| `docs/LOGISTICS_DASHBOARD.md` | Modified | Document local model and ZIP requirements. |
+| `docs/LOGISTICS_BENCHMARK.md` | Modified | Describe local candidate use. |
+| `notebooks/README.md` | Modified | Point to the active package and pipeline. |
+| `sql/README.md` | Modified | Align SQL guidance with the current schema. |
+| `requirements.txt` | Modified | Remove direct legacy API and HTTP client dependencies. |
+| `tests/unit/test_logistics_features.py` | Modified | Test the current training pipeline instead of v2 preparation. |
+| `dashboard/app.py` | Deleted | Retire the separate time-only dashboard. |
+| `dashboard/api_client.py` | Deleted | Remove the unused HTTP client. |
+| `dashboard/queue.py` | Deleted | Remove the legacy queue implementation. |
+| `api/main.py` | Deleted | Retire the separate HTTP service. |
+| `api/prediction.py` | Deleted | Remove the legacy prediction service. |
+| `api/schemas.py` | Deleted | Remove legacy HTTP schemas. |
+| `api/.gitkeep` | Deleted | Remove the obsolete API placeholder. |
+| `dashboard/.gitkeep` | Deleted | Remove the replaced dashboard placeholder. |
+| `tests/unit/test_api.py` | Deleted | Remove tests for the retired API. |
+| `tests/unit/test_dashboard.py` | Deleted | Remove tests for the retired dashboard. |
+| `tests/unit/test_dashboard_queue.py` | Deleted | Remove tests for the retired queue. |
+| `docs/API_GUIDE.md` | Deleted | Remove the retired API launch guide. |
+| `docs/DASHBOARD_GUIDE.md` | Deleted | Remove the retired dashboard launch guide. |
+| `src/dastak/data/prepare_logistics.py` | Deleted | Retire the superseded v2 preparation entrypoint. |
+| `artifacts/prepared/logistics_v2/manifest.json` | Deleted | Remove superseded generated v2 snapshot. |
+| `artifacts/prepared/logistics_v2/preprocessor.joblib` | Deleted | Remove superseded generated v2 snapshot. |
+| `artifacts/prepared/logistics_v2/train_metadata.parquet` | Deleted | Remove superseded generated v2 snapshot. |
+| `artifacts/prepared/logistics_v2/validation_metadata.parquet` | Deleted | Remove superseded generated v2 snapshot. |
+| `artifacts/prepared/logistics_v2/X_train.parquet` | Deleted | Remove superseded generated v2 snapshot. |
+| `artifacts/prepared/logistics_v2/X_validation.parquet` | Deleted | Remove superseded generated v2 snapshot. |
+
+- **Tracking update:** `docs/DEVELOPMENT_LOG.md`.
+- **Verification:** 75 pytest tests passed, Ruff and git diff --check passed. All six saved models and metrics loaded. Streamlit assessment, insights and queue smoke checks passed. Markdown local links resolved.
+- **Limitation:** The workspace remains a research preview with unverified seller timing and uncalibrated scores. Removed API and dashboard files were previously untracked; the generated v2 snapshot was ignored by Git.
+- **Commit:** Pending commit.
+- **Suggested commit:** `chore: consolidate unified workspace and retire legacy interfaces`
+- **Next task:** Verify approval-time feature availability and evaluate on independent data.
+
+---
+
+## DAS-048 - Consolidate documentation
+
+- **Status:** Completed.
+- **Date:** 2026-12-28.
+- **Why now:** Older baseline reports made the current workspace documentation difficult to navigate.
+- **Why needed:** Provide one documentation index and preserve research evidence in a single historical reference.
+- **Result:** Consolidated ten reports, updated links and retained current contracts and model policies.
+- **Feature files changed:** 19.
+
+| File | Action | Reason |
+|---|---|---|
+| `docs/BASELINE_RESEARCH.md` | Added | Consolidate original baseline and audit reports with section anchors. |
+| `docs/DECISION_LOG.md` | Modified | Update references to consolidated research sections. |
+| `docs/FEATURE_CONTRACT.md` | Modified | Update references to consolidated research sections. |
+| `docs/EDA/fixed_followup/index.html` | Modified | Update report links to consolidated research sections. |
+| `docs/EDA/operational_queue/index.html` | Modified | Update report links to consolidated research sections. |
+| `src/dastak/analysis/fixed_followup.py` | Modified | Update generated report links. |
+| `src/dastak/analysis/operational_coverage.py` | Modified | Update generated report links. |
+| `docs/DATA_AUDIT.md` | Deleted | Merged into BASELINE_RESEARCH.md. |
+| `docs/GEOGRAPHY_AUDIT.md` | Deleted | Merged into BASELINE_RESEARCH.md. |
+| `docs/PREPROCESSING.md` | Deleted | Merged into BASELINE_RESEARCH.md. |
+| `docs/BASELINE_TRAINING.md` | Deleted | Merged into BASELINE_RESEARCH.md. |
+| `docs/BENCHMARKING.md` | Deleted | Merged into BASELINE_RESEARCH.md. |
+| `docs/FOLLOWUP_POLICY.md` | Deleted | Merged into BASELINE_RESEARCH.md. |
+| `docs/SENSITIVITY_30D.md` | Deleted | Merged into BASELINE_RESEARCH.md. |
+| `docs/OPERATIONAL_EVALUATION.md` | Deleted | Merged into BASELINE_RESEARCH.md. |
+| `docs/FULL_QUEUE_BENCHMARK.md` | Deleted | Merged into BASELINE_RESEARCH.md. |
+| `docs/CALIBRATION_ANALYSIS.md` | Deleted | Merged into BASELINE_RESEARCH.md. |
+| `docs/README.md` | Added | Add a navigation index for current and historical documentation. |
+| `README.md` | Modified | Link the documentation index from the project README. |
+
+- **Tracking update:** `docs/DEVELOPMENT_LOG.md`.
+- **Verification:** 75 pytest tests passed, Ruff and git diff --check passed. Local Markdown links resolved and both updated visual report links were checked.
+- **Commit:** Pending commit.
+- **Suggested commit:** `docs: consolidate baseline research and add documentation index`
+- **Next task:** Verify approval-time feature availability and evaluate on independent data.
+
+---
+
+## DAS-049 - Integrate supplied logo
+
+- **Status:** Completed.
+- **Date:** 2026-12-28.
+- **Why now:** The developer approved the dashboard branding.
+- **Why needed:** Give the workspace a recognizable header and browser icon.
+- **Result:** Display the cropped wordmark and use a square mark for the tab. The supplied logo.png is unchanged.
+- **Feature files changed:** 5.
+
+| File | Action | Reason |
+|---|---|---|
+| `dashboard/logistics_app.py` | Modified | Render the header logo and tab icon. |
+| `dashboard/branding.py` | Added | Crop transparent margins and prepare the icon. |
+| `tests/unit/test_branding.py` | Added | Test image preparation and header rendering. |
+| `requirements.txt` | Modified | Declare the already installed Pillow dependency used for image preparation. |
+| `docs/LOGISTICS_DASHBOARD.md` | Modified | Document the branding behavior. |
+
+- **Tracking update:** `docs/DEVELOPMENT_LOG.md`.
+- **Verification:** Streamlit rendered an image element without exceptions. Full pytest passed 80 tests and Ruff passed.
+- **Alternative:** A separate pre-cropped asset could be maintained. Runtime cropping keeps the supplied image as the single source.
+- **Limitation:** The tab mark crop assumes the supplied wordmark layout.
+- **Commit:** Pending commit.
+- **Suggested commit:** `feat: integrate Dastak branding in workspace`
+- **Next task:** Verify feature availability and independent evaluation readiness.
+
+---
+
+## DAS-050 - Audit availability and prepare independent evaluation
+
+- **Status:** Blocked for independent execution. Source audit and evaluator completed.
+- **Date:** 2026-12-28.
+- **Why now:** The geography candidate was selected using reused validation data.
+- **Why needed:** Verify approval-time evidence and avoid claiming independent performance from exposed data.
+- **Result:** Read-only PostgreSQL and CSV checks matched the source hashes and found no approvals after September 2018. Documented feature availability and added a fixed-model evaluator for separately supplied data. Seller assignment and promise revisions remain unverified.
+- **Feature files changed:** 7.
+
+| File | Action | Reason |
+|---|---|---|
+| `src/dastak/evaluate_independent.py` | Added | Validate provenance, dates, overlap and artifact integrity before scoring fixed models. |
+| `tests/unit/test_independent_evaluation.py` | Added | Test provenance, leakage guards and unknown-label handling. |
+| `docs/INDEPENDENT_EVALUATION.md` | Added | Record source evidence, limitations and evaluation instructions. |
+| `docs/README.md` | Modified | Link the audit from the documentation index. |
+| `docs/FEATURE_CONTRACT.md` | Modified | Link the availability evidence. |
+| `docs/ROADMAP.md` | Modified | Separate completed audit work from independent evaluation. |
+| `docs/DECISION_LOG.md` | Modified | Record the independent-evidence decision. |
+
+- **Tracking update:** `docs/DEVELOPMENT_LOG.md`.
+- **Verification:** 80 pytest tests passed, Ruff and git diff --check passed. A synthetic end-to-end evaluation loaded the fixed models successfully. No independent performance result was produced.
+- **Limitation:** Provenance attestations and automated overlap checks cannot establish true independence or historical feature availability.
+- **Commit:** Pending commit.
+- **Suggested commit:** `feat: audit feature availability and guard independent evaluation`
+- **Next task:** Obtain an untouched cohort with timestamped seller and promise records, then evaluate without tuning on it.
+
+---
+
+## DAS-051 - Remove previous model charts
+
+- **Status:** Completed.
+- **Date:** 2026-12-28.
+- **Why now:** The final report will be created after model work is complete.
+- **Why needed:** Prevent historical model charts from being reused in the final report.
+- **Result:** Removed three stored baseline model charts and their embeds. Preserved numeric results, dataset-only EDA figures and the supplied logo.
+- **Feature files changed:** 9.
+
+| File | Action | Reason |
+|---|---|---|
+| `docs/experiments/calibration_026/calibration.png` | Deleted | Remove the historical calibration chart. |
+| `docs/experiments/full_queue_025/comparison.png` | Deleted | Remove the historical model comparison chart. |
+| `docs/experiments/holdout_028/holdout.png` | Deleted | Remove the historical holdout chart. |
+| `docs/experiments/calibration_026/index.html` | Modified | Remove the missing chart embed. |
+| `docs/experiments/full_queue_025/index.html` | Modified | Remove the missing chart embed. |
+| `docs/experiments/holdout_028/index.html` | Modified | Remove the missing chart embed. |
+| `docs/BASELINE_RESEARCH.md` | Modified | Describe the remaining tabular reports. |
+| `docs/MODEL_CARD.md` | Modified | Update the holdout report description. |
+| `docs/ML_PIPELINE_GUIDE.md` | Modified | Update the holdout report description. |
+
+- **Tracking update:** `docs/DEVELOPMENT_LOG.md`.
+- **Verification:** 80 pytest tests passed, Ruff and git diff --check passed. The three reports contain no image embeds. The frozen model loaded with integrity checks.
+- **Limitation:** Historical reproduction scripts can still generate their original charts when explicitly rerun. They remain unchanged to preserve reproducibility and frozen source hashes.
+- **Commit:** Pending commit.
+- **Suggested commit:** `docs: remove historical model chart assets`
+- **Next task:** Obtain independent data and finish model evaluation before creating the final report.
+
+---
+
+## DAS-052 - Consolidate dashboard entrypoint
+
+- **Status:** Completed.
+- **Date:** 2026-12-28.
+- **Why now:** The developer requested a single app.py entrypoint.
+- **Why needed:** Simplify the launch command while retaining modular helpers.
+- **Result:** Renamed the unified Streamlit entrypoint to dashboard/app.py and updated its references.
+- **Feature files changed:** 5.
+
+| File | Action | Reason |
+|---|---|---|
+| `dashboard/logistics_app.py` -> `dashboard/app.py` | Renamed | Use the permanent dashboard entrypoint. |
+| `tests/unit/test_branding.py` | Modified | Test the renamed app. |
+| `README.md` | Modified | Update the launch command. |
+| `docs/ARCHITECTURE.md` | Modified | Update the component path. |
+| `docs/LOGISTICS_DASHBOARD.md` | Modified | Update dashboard launch instructions. |
+
+- **Tracking update:** `docs/DEVELOPMENT_LOG.md`.
+- **Verification:** 80 pytest tests passed, Ruff and git diff --check passed, and the frozen model integrity check passed.
+- **Limitation:** The original entrypoint was untracked in the working tree, so Git may display the renamed file as a new file.
+- **Commit:** Pending commit.
+- **Suggested commit:** `refactor: rename unified dashboard entrypoint to app.py`
+- **Next task:** Obtain independent data for model evaluation.
+
+---
+
+## DAS-053 - Selective dashboard redesign
+
+- **Status:** Completed.
+- **Date:** 2026-12-28.
+- **Why now:** The developer approved selected improvements from the supplied redesign.
+- **Why needed:** Simplify navigation and session controls while retaining the current scoring workflow.
+- **Result:** Added compact workspace navigation, single/CSV modes, reset confirmation, a result card and model comparison bars. Retained class display, adjustable pagination and visible model limitations.
+- **Feature files changed:** 4.
+
+| File | Action | Reason |
+|---|---|---|
+| `dashboard/app.py` | Modified | Improve navigation, assessment, results, insights and reset controls. |
+| `dashboard/theme.py` | Modified | Add lightweight card styling and a borderless shaded cursor without backdrop blur. |
+| `tests/unit/test_dashboard_navigation.py` | Added | Test navigation, queue pagination and reset. |
+| `docs/LOGISTICS_DASHBOARD.md` | Modified | Describe the updated controls and session reset. |
+
+- **Tracking update:** `docs/DEVELOPMENT_LOG.md`.
+- **Verification:** 81 pytest tests passed. Ruff and git diff --check passed. Streamlit checks covered navigation, a 12-order queue, reset, and insights for all six models. Port 8511 returned HTTP 200.
+- **Alternative:** The complete supplied theme used backdrop blur and fixed pagination. The selective design retains lightweight rendering and adjustable page size.
+- **Limitation:** Automated checks cover behavior and rendering elements. Visual appearance can vary by browser and screen size.
+- **Commit:** Pending commit.
+- **Suggested commit:** `feat: refine dashboard navigation and review workspace`
+- **Next task:** Obtain independent data for the pending model evaluation.
+
+---
+
+## DAS-054 - Implement responsive workspace design
+
+- **Status** Completed on 2026-12-28.
+- **Why now** The supplied designs cover assessment, queue and insights.
+- **Why needed** Provide navigation and scoring controls on desktop and mobile.
+- **Result** Sidebar, bottom navigation, percentage scores and live metrics. Mobile uses one responsive form.
+- **Feature files changed** 5.
+
+| File | Action | Reason |
+|---|---|---|
+| dashboard/app.py | Modified | Connect navigation, score display and queue actions to session data. |
+| dashboard/theme.py | Modified | Apply the supplied palette, typography and responsive layouts. |
+| tests/unit/test_dashboard_navigation.py | Modified | Check mobile buttons, theme, review status and risk formatting. |
+| docs/LOGISTICS_DASHBOARD.md | Modified | Explain controls and score scale. |
+| README.md | Modified | Match the active port 8511. |
+
+- **Tracking update** docs/DEVELOPMENT_LOG.md.
+- **Verification** 81 tests passed, Ruff and git diff --check passed. Verified six model counts and the narrow browser menu after a CSS fix.
+- **Commit** Pending commit.
+- **Suggested commit** `feat: implement responsive Dastak workspace design`
+- **Next task** Obtain fresh orders for independent evaluation.
+
+---
+
+## DAS-055 - Fit desktop workspace and move feedback to popups
+
+- **Status** Completed on 2026-12-28.
+- **Why now** Inline notices and stacked controls pushed the assessment and queue below the viewport.
+- **Why needed** Keep results and actions visible during review.
+- **Result** Persistent logo, animated theme switch, popup feedback and fixed desktop workspace.
+- **Feature files changed** 4.
+
+| File | Action | Reason |
+|---|---|---|
+| dashboard/app.py | Modified | Move branding and theme controls, show feedback in popups and compact the queue. |
+| dashboard/theme.py | Modified | Style the glass switch and constrain desktop scrolling to the table. |
+| tests/unit/test_dashboard_navigation.py | Modified | Check success and error popups. |
+| docs/LOGISTICS_DASHBOARD.md | Modified | Explain the header and viewport behavior. |
+
+- **Tracking update** docs/DEVELOPMENT_LOG.md.
+- **Verification** 81 tests passed, Ruff and git diff --check passed. Browser checks at 1536 × 686 confirmed the assessment and one-order queue fit and the logo remained visible in both sidebar states.
+- **Limitation** Smaller windows allow page scrolling.
+- **Commit** Pending commit.
+- **Suggested commit** `fix: fit dashboard views and show submission feedback in popups`
+- **Next task** Obtain independent order data for evaluation.
+
+---
+
+## DAS-056 - Refine sidebar, queue and item entry
+
+- **Status** Completed on 2026-12-28.
+- **Why now** The grid showed hover scrollbars and the item editor crowded required fields.
+- **Why needed** Improve legibility and preserve queue position when filtering leaves the same orders.
+- **Result** Glass sidebar with logo toggle, stable budget filtering, wide comparison dialog and labeled item fields.
+- **Feature files changed** 5.
+
+| File | Action | Reason |
+|---|---|---|
+| dashboard/app.py | Modified | Render escaped queue rows, isolate queue updates, add item navigation and expand metrics. |
+| dashboard/theme.py | Modified | Style sidebar, toggle, logo and tables. |
+| tests/unit/test_branding.py | Modified | Check the embedded sidebar wordmark. |
+| tests/unit/test_dashboard_navigation.py | Modified | Verify item navigation, filtering, review status and pagination. |
+| docs/LOGISTICS_DASHBOARD.md | Modified | Explain the logo control and product entry. |
+
+- **Tracking update** docs/DEVELOPMENT_LOG.md.
+- **Verification** 81 tests passed before final icon and spacing adjustments. Ruff and git diff --check passed. Browser checks confirmed logo hover and collapse, four retained orders, the 1000 px comparison and required fields.
+- **Limitation** Long queues use internal scrolling with hidden scrollbars.
+- **Commit** Pending commit.
+- **Suggested commit** `feat: refine dashboard navigation, queue and item entry`
+- **Next task** Obtain independent order data for model evaluation.
+
+---
+
+## DAS-057 - Restore sidebar and animate logo control
+
+- **Status** Completed on 2026-12-28.
+- **Why now** The developer requested the previous sidebar appearance.
+- **Why needed** Restore the flat layout and make the toggle transition smoother.
+- **Result** Full-height sidebar with animated logo, arrow and header spacing.
+- **Feature files changed** 1.
+
+| File | Action | Reason |
+|---|---|---|
+| dashboard/theme.py | Modified | Restore the original sidebar spacing and colors and animate hover, keyboard focus and press states. |
+
+- **Tracking update** docs/DEVELOPMENT_LOG.md.
+- **Verification** Three branding and navigation tests passed. Ruff and git diff --check passed. Browser checks covered collapse, hover and expansion.
+- **Commit** Pending commit.
+- **Suggested commit** `fix: restore sidebar styling and animate the logo toggle`
+- **Next task** Obtain independent order data for model evaluation.
+
+---
+
+## DAS-058 - Compact metrics comparison
+
+- **Status** Completed on 2026-12-28.
+- **Why now** The comparison dialog had excess blank space.
+- **Why needed** Keep six models easy to compare.
+- **Result** Reduced dialog width and row padding and aligned numeric columns.
+- **Feature files changed** 1.
+- **Modified** `dashboard/theme.py` for responsive comparison spacing.
+- **Tracking update** `docs/DEVELOPMENT_LOG.md`.
+- **Verification** Browser measured 760 × 449 px versus 1000 × 528 px. Three targeted tests, Ruff and git diff --check passed.
+- **Commit** Pending commit.
+- **Suggested commit** `fix: compact the model comparison dialog`
+- **Next task** Obtain independent order data for evaluation.
+
+---
+
+## DAS-059 - Restore dark mode contrast
+
+- **Status** Completed on 2026-12-28.
+- **Why now** Light buttons and dark placeholders made text difficult to see.
+- **Why needed** Keep navigation, order entry and review readable.
+- **Result** Applied dark theme colors to controls, headings, result text and overlays.
+- **Feature files changed** 1.
+- **Modified** `dashboard/theme.py` to pair foreground and background colors in dark mode.
+- **Tracking update** `docs/DEVELOPMENT_LOG.md`.
+- **Verification** Browser checked both themes, assessment, queue, insights and comparison. Three targeted tests, Ruff and git diff --check passed.
+- **Commit** Pending commit.
+- **Suggested commit** `fix: restore dashboard text contrast in dark mode`
+- **Next task** Obtain independent order data for evaluation.
+
+---
+
+## DAS-060 — Compact comparison and restore theme toggle
+
+- **Status:** Completed on 2026-12-28.
+- **Why now:** The comparison dialog showed substantial unused width, and the theme control was reported unreliable with the sidebar closed.
+- **Why needed:** Keep the modal fitted to its content and make theme state changes independent of sidebar layout.
+- **Result:** Use Streamlit's small dialog width, remove the ineffective table-dependent width rule, and give the theme button a state-reading callback and explicit interaction layer.
+- **Feature files changed:** 3.
+
+| File (exact repository path) | Action | Reason (short) |
+|---|---|---|
+| `dashboard/app.py` | Modified | Constrain comparison dialog width and toggle current theme state directly. |
+| `dashboard/theme.py` | Modified | Remove the table-dependent width selector and keep the theme control above layout layers. |
+| `tests/unit/test_dashboard_navigation.py` | Modified | Verify both theme states and render the comparison dialog through AppTest. |
+
+- **Tracking update:** `docs/DEVELOPMENT_LOG.md`.
+- **Verification:** 82 pytest tests passed with a private temporary directory; Ruff and `git diff --check` passed. AppTest exercised both theme transitions and comparison-dialog rendering. Visual browser validation was unavailable because the Playwright Chromium executable is not installed.
+- **Limitation:** The closed-sidebar click path was not independently verified in a real browser; the callback and control layering are covered indirectly.
+- **Commit:** Pending commit.
+- **Suggested commit:** `fix: compact model comparison and stabilize theme toggle`
+- **Next task:** DAS-061 — address full-model extrapolation for extreme item counts and missing product measurements, then re-evaluate without hard-coded risk scores.
+
+---
+
+## DAS-061 — Stabilize extreme-count logistic scoring
+
+- **Status:** Completed on 2026-12-28.
+- **Why now:** The 52-unit example was far outside training counts, and rare missing-measurement flags were standardized to extreme values.
+- **Why needed:** Keep out-of-range counts and binary flags from dominating the full logistic score through accidental extrapolation.
+- **Result:** Added train-fitted item-count clipping and scaled only continuous values. Kept the original model and added the new logistic candidate as an experimental dashboard option.
+- **Feature files changed:** 10.
+
+| File (exact repository path) | Action | Reason (short) |
+|---|---|---|
+| `src/dastak/features/training_pipeline.py` | Modified | Cap item counts and keep clipping/missingness indicators binary. |
+| `src/dastak/diagnose_logistics.py` | Modified | Adapt the scaler when ablation pipelines select numeric subsets. |
+| `dashboard/unified_models.py` | Modified | Load and report the separately trained robust logistic candidate. |
+| `tests/unit/test_training_pipeline.py` | Modified | Verify extreme counts are capped and binary flags remain unscaled. |
+| `tests/unit/test_logistics_diagnostics.py` | Modified | Exercise subset ablation fitting with the revised scaler. |
+| `tests/unit/test_logistics_features.py` | Modified | Assert item-count scaling from its new capped feature group. |
+| `docs/TRAINING_PIPELINE.md` | Modified | Document train-fitted count caps and unscaled indicators. |
+| `docs/LOGISTICS_DASHBOARD.md` | Modified | Describe the experimental candidate and its limitations. |
+| `docs/LOGISTICS_BENCHMARK.md` | Modified | Record example score, validation comparison and reproducibility paths. |
+| `docs/DECISION_LOG.md` | Modified | Record why the new candidate remains separate from the original. |
+
+- **Generated local artifacts:** `artifacts/prepared/logistics_das061`, `artifacts/experiments/logistics_das061`, and `artifacts/experiments/logistics_das061_diagnostics` (Git-ignored; prior artifacts preserved).
+- **Verification:** 84 pytest tests passed; Ruff and `git diff --check` passed. Reprepared 60,442 training and 13,844 validation rows, trained all candidates and regenerated ablations. The reconstructed 52-unit input changed from 0.000477% to 33.2716% on the robust candidate. On the reused validation set, it selected 84 known late orders versus 87 for the original logistic model; average precision was 0.08872 versus 0.08940.
+- **Limitation:** The new candidate remains uncalibrated and validation was previously reused. No dimensions or weight were entered for the example; this model cannot infer that items are physically large. Independent evaluation remains blocked.
+- **Commit:** Pending commit.
+- **Suggested commit:** `fix: stabilize logistic scoring for extreme order inputs`
+- **Next task:** Independent evaluation — wait for a fresh cohort with point-in-time feature evidence before making performance claims.
 
 ---
 

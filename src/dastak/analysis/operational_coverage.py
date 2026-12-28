@@ -97,7 +97,7 @@ Cancellation and unavailable statuses are retrospective extract values and lack 
 <h2>Counts</h2>{table.to_html(index=False, border=0)}
 <img src="figures/coverage.png" alt="Outcome coverage by cohort">
 <p>Review slots are capacity only. No model scores or full-queue performance metrics were computed.</p>
-<p>See <a href="../../OPERATIONAL_EVALUATION.md">the operational evaluation policy</a>.</p>
+<p>See <a href="../../BASELINE_RESEARCH.md#operational_evaluation">the operational evaluation policy</a>.</p>
 </body></html>"""
     (output / "index.html").write_text(html, encoding="utf-8")
 
