@@ -74,7 +74,7 @@ One entry per task; short reasons only. Read with [roadmap](ROADMAP.md) and [dec
 | DAS-066 | Restore live model verification | Completed | 2 | 2026-12-29 |
 | DAS-067 | Stabilize model insights and theme switching | Completed | 3 | 2026-12-29 |
 | DAS-068 | Finalize the portfolio demo | Completed | 21 | 2026-12-29 |
-| DAS-069 | Publish and verify portfolio release | In progress | 0 | 2026-12-29 |
+| DAS-069 | Publish and verify portfolio release | Completed | 0 | 2026-12-29 |
 
 ## DAS-001 — Initial repository and Python environment
 
@@ -1685,7 +1685,7 @@ One entry per task; short reasons only. Read with [roadmap](ROADMAP.md) and [dec
 - **Tracking update** docs/DEVELOPMENT_LOG.md, including the pre-existing DAS-065 and DAS-066 live verification edits.
 - **Verification** 85 pytest tests passed. Ruff passed. Local browser on port 8515 showed all seven rows with a 680 by 446 px dialog and no overflow in both themes. The initial local server failed to respond and the second lacked PYTHONPATH. The working launch used src and the repository root.
 - **Limitation** Browser verification covered one desktop viewport. Render still runs the previous version.
-- **Commit** Pending commit.
+- **Commit** d6b32fe.
 - **Suggested commit** fix: stabilize theme switching and model comparisons
 - **Next task** Publish the tested UI and check the Render demo.
 
@@ -1726,20 +1726,20 @@ One entry per task; short reasons only. Read with [roadmap](ROADMAP.md) and [dec
 - **External deliverables** Created LinkedIn-post.txt, 01-Assessment.jpg, 02-Review-queue.jpg, 03-Model-insights.jpg and Dastak-LinkedIn.zip outside Git for the launch draft.
 - **Verification** Checked local references in 32 Markdown and HTML documents. No broken local file links. The preview manifest matched its expected hash. Ruff passed. One full run failed the sample test during a slow session. The focused rerun passed and the final full run passed all 86 tests. The Render Dockerfile built successfully and scored the 24 bundled orders with seven pipelines under 512 MiB. The 1280 × 720 browser check confirmed hover, keyboard activation, the queue and model insights. The ZIP passed its integrity check.
 - **Limitations** The final UI is local. The hosted build still uses the previous release. The desktop check did not cover touch devices.
-- **Commit** Pending commit.
+- **Commit** d6b32fe.
 - **Suggested commit** feat: finalize Dastak portfolio demo and documentation
 - **Next task** Publish the verified changes and confirm the live sample workflow.
 
 ## DAS-069 — Publish and verify portfolio release
 
-- **Status** In progress on 2026-12-29.
+- **Status** Completed on 2026-12-29.
 - **Why now** The local portfolio build passed the release checks.
 - **Why needed** Make the sample workflow available from the public README.
 - **Feature files changed** 0. This release publishes the reviewed DAS-067 and DAS-068 changes.
 - **Tracking update** docs/DEVELOPMENT_LOG.md.
-- **Verification** Local tests, lint and the 512 MiB Docker smoke test passed. Live verification pending.
-- **Commit** Pending commit.
-- **Next task** Check the deployed help, sample queue and model insights.
+- **Verification** Local tests, lint and the 512 MiB Docker smoke test passed. Render health returned ok. The first WebSocket handshake timed out. A fresh Streamlit session returned the help panel, scored all 24 built-in orders and ranked DEMO-19 first at 38.1%. Insights reported 93 known late selections, 33.45% conditional recall, 0.0927 average precision and 0.02495 Brier score. The comparison contained seven models.
+- **Commit** d6b32fe.
+- **Next task** Rehearse the public demo and review the LinkedIn draft before sharing it.
 
 ## Entry template — append for each new task
 
