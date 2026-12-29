@@ -1,17 +1,21 @@
 """Trusted local model registry for the unified research workspace."""
 
-import hashlib
 import json
 from pathlib import Path
 
 import joblib
 
 from dastak.models.frozen import load_frozen_model
+from dastak.models.geography import BENCHMARK as ROBUST_BENCHMARK
+from dastak.models.geography import (
+    DIAGNOSTICS,
+    linked_results,
+    load_preview,
+    verified_preview,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 BENCHMARK = ROOT / "artifacts/experiments/logistics_das041"
-DIAGNOSTICS = ROOT / "artifacts/experiments/logistics_das042_final"
-ROBUST_BENCHMARK = ROOT / "artifacts/experiments/logistics_das061"
 MODEL_SPECS = {
     "Time + geography · recommended preview": ("geo", "Time, customer state and seller geography"),
     "Full logistic regression": ("logistic", "Time, geography, order and product features"),
@@ -31,11 +35,8 @@ def load_local_model(name):
     if key == "v1":
         return load_frozen_model(ROOT / "artifacts/models/dastak_logistic_v1")[0]
     if key == "geo":
-        manifest = json.loads((DIAGNOSTICS / "preview_manifest.json").read_text(encoding="utf-8"))
-        path = DIAGNOSTICS / "time_geo_preview.joblib"
-        if hashlib.sha256(path.read_bytes()).hexdigest() != manifest["model_sha256"]:
-            raise ValueError("Geography model hash mismatch.")
-    elif key == "logistic_robust":
+        return load_preview()[0]
+    if key == "logistic_robust":
         path = ROBUST_BENCHMARK / "logistic.joblib"
     else:
         path = BENCHMARK / f"{key}.joblib"
@@ -45,9 +46,8 @@ def load_local_model(name):
 def model_metrics(name):
     key = MODEL_SPECS[name][0]
     if key == "geo":
-        return json.loads((DIAGNOSTICS / "diagnostics.json").read_text(
-            encoding="utf-8"
-        ))["ablations"]["time_geo"]
+        _, manifest = verified_preview()
+        return linked_results(DIAGNOSTICS / "diagnostics.json", manifest)["ablations"]["time_geo"]
     if key == "logistic_robust":
         results = json.loads((ROBUST_BENCHMARK / "metrics.json").read_text(encoding="utf-8"))
         return results["models"]["logistic"]

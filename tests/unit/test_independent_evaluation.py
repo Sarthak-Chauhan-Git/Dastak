@@ -1,9 +1,12 @@
+import json
+
 import numpy as np
 import pandas as pd
 import pytest
 
 from dastak.evaluate_independent import EVIDENCE_FIELDS, evaluate, validate_dataset
 from dastak.features.training_pipeline import RAW_COLUMNS
+from dastak.models import geography
 
 
 def provenance():
@@ -64,3 +67,26 @@ def test_fixed_evaluation_preserves_unknowns():
     metrics = evaluate(inputs, metadata, Model(), Model(), 0.1)
     assert metrics["time_geography"]["unknown_outcomes"] == 1
     assert metrics["training_prior"]["known_late"] == 1
+
+def test_preview_rejects_changed_sources_model_and_results(tmp_path, monkeypatch):
+    prepared = tmp_path / "manifest.json"
+    prepared.write_text(json.dumps({"pipeline_source_sha256": {"features": "original"}}))
+    model = tmp_path / "time_geo_preview.joblib"
+    model.write_bytes(b"synthetic bytes")
+    manifest = {"prepared_manifest_sha256": geography.sha256_file(prepared),
+                "model_sha256": geography.sha256_file(model)}
+    (tmp_path / "preview_manifest.json").write_text(json.dumps(manifest))
+    monkeypatch.setattr(geography, "PREPARED", prepared)
+    monkeypatch.setattr(geography, "DIAGNOSTICS", tmp_path)
+    monkeypatch.setattr(geography, "pipeline_source_hashes", lambda: {"features": "changed"})
+    with pytest.raises(ValueError, match="feature source"):
+        geography.verified_preview()
+    monkeypatch.setattr(geography, "pipeline_source_hashes", lambda: {"features": "original"})
+    assert geography.verified_preview() == (model, manifest)
+    model.write_bytes(b"changed")
+    with pytest.raises(ValueError, match="model hash"):
+        geography.verified_preview()
+    results = tmp_path / "metrics.json"
+    results.write_text(json.dumps({"prepared_manifest_sha256": "different"}))
+    with pytest.raises(ValueError, match="different preparation"):
+        geography.linked_results(results, manifest)

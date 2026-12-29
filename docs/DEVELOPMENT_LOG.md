@@ -67,6 +67,7 @@ One entry per task; short reasons only. Read with [roadmap](ROADMAP.md) and [dec
 | DAS-059 | Restore dark mode contrast | Completed | 1 | 2026-12-28 |
 | DAS-060 | Compact comparison and restore theme toggle | Completed | 3 | 2026-12-28 |
 | DAS-061 | Stabilize extreme-count logistic scoring | Completed | 10 | 2026-12-28 |
+| DAS-062 | Align geography preview and evaluator | Completed | 6 | 2026-12-29 |
 
 ## DAS-001 — Initial repository and Python environment
 
@@ -1511,6 +1512,32 @@ One entry per task; short reasons only. Read with [roadmap](ROADMAP.md) and [dec
 - **Commit:** Pending commit.
 - **Suggested commit:** `fix: stabilize logistic scoring for extreme order inputs`
 - **Next task:** Independent evaluation — wait for a fresh cohort with point-in-time feature evidence before making performance claims.
+
+---
+
+## DAS-062 — Align geography preview and evaluator
+
+- **Status** Completed on 2026-12-29.
+- **Why now** The older preparation hashes differ from current feature code.
+- **Why needed** Keep the model, training prior and dashboard metrics tied to one experiment.
+- **Result** Both paths now use DAS-061. The shared loader verifies hashes before loading.
+- **Feature files changed** 6.
+
+| File | Action | Reason |
+|---|---|---|
+| src/dastak/models/geography.py | Added | Centralize artifact paths and integrity checks. |
+| dashboard/unified_models.py | Modified | Load the verified preview and linked validation metrics. |
+| src/dastak/evaluate_independent.py | Modified | Use the matching training prior and record model and preparation hashes. |
+| tests/unit/test_independent_evaluation.py | Modified | Reject altered sources, model files and mismatched results. |
+| docs/LOGISTICS_DASHBOARD.md | Modified | Document artifact paths and measured validation results. |
+| docs/INDEPENDENT_EVALUATION.md | Modified | Explain the fixed candidate and report provenance. |
+
+- **Tracking update** docs/DEVELOPMENT_LOG.md.
+- **Verification** 85 tests passed. Ruff and git diff --check passed. The evaluator scored three synthetic orders with one unknown outcome across all three comparisons. AppTest displayed 93 known late selections from the reused validation period.
+- **Limitation** Independent performance remains unmeasured pending fresh data.
+- **Commit** Pending commit.
+- **Suggested commit** `fix: align geography preview and independent evaluation with DAS-061`
+- **Next task** Prepare a visual report and demo using documented validation evidence.
 
 ---
 

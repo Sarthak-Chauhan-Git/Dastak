@@ -9,8 +9,19 @@ $env:PYTHONPATH = 'src;.'
 .\.venv\Scripts\python.exe -m streamlit run dashboard/app.py --server.port 8511
 ```
 
-Open http://127.0.0.1:8511. Ensure data/raw/olist_geolocation_dataset.csv and the trusted artifacts under artifacts/experiments/logistics_das041, artifacts/experiments/logistics_das042_final and artifacts/models/dastak_logistic_v1 are present. The workspace loads trusted local model artifacts
-from DAS-041 and DAS-042. It scores locally without a separate API process.
+Open http://127.0.0.1:8511. Keep the local ZIP lookup at
+`data/raw/olist_geolocation_dataset.csv`. The default geography preview uses
+`artifacts/prepared/logistics_das061/manifest.json` and
+`artifacts/experiments/logistics_das061_diagnostics/`. The dashboard checks
+the model hash, preparation manifest and feature source hashes before scoring.
+The full models use `artifacts/experiments/logistics_das041/` and
+`artifacts/experiments/logistics_das061/`. The time-only comparison uses
+`artifacts/models/dastak_logistic_v1/`.
+
+On the reused April–May 2018 validation queue, the DAS-061 geography preview
+selected 93 known late orders in 1,160 slots (8.02% observed yield). Its
+conditional recall was 33.45%, average precision 0.09271 and Brier score
+0.02495. See the [independent evaluation guide](INDEPENDENT_EVALUATION.md).
 
 The header uses the supplied logo.png. Its transparent margins are cropped for display, and a square mark is used for the browser tab. The original image remains unchanged.
 

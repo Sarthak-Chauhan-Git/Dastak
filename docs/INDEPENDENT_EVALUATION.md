@@ -89,6 +89,15 @@ prove independence.
 }
 ~~~
 
+## Fixed candidate and artifact checks
+
+The evaluator and dashboard share the DAS-061 time + geography preview.
+The evaluator checks the model hash and the preparation manifest against
+the current feature source hashes. It verifies that the training prior comes
+from the same preparation run. The report records the experiment ID and
+both hashes. The earlier DAS-042 results remain historical validation evidence.
+See the [dashboard guide](LOGISTICS_DASHBOARD.md) for the local paths.
+
 ## Run when evidence and data are available
 
 ~~~powershell

@@ -8,18 +8,16 @@ import hashlib
 import json
 from pathlib import Path
 
-import joblib
 import numpy as np
 import pandas as pd
 
-from .data.prepare_training_pipeline import pipeline_source_hashes
 from .evaluation.full_queue import evaluate_full_queue
 from .features.logistics import SNAPSHOT_NUMERIC
 from .features.training_pipeline import RAW_COLUMNS
 from .models.frozen import load_frozen_model
+from .models.geography import BENCHMARK, linked_results, load_preview
 
 ROOT = Path(__file__).resolve().parents[2]
-GEO_DIR = ROOT / "artifacts/experiments/logistics_das042_final"
 V1_DIR = ROOT / "artifacts/models/dastak_logistic_v1"
 FIRST_UNSEEN_DATE = pd.Timestamp("2018-10-01")
 EVIDENCE_FIELDS = ("time", "promise", "customer_location", "seller_assignment", "geocoding", "labels")
@@ -122,26 +120,16 @@ def main(argv=None):
         raise SystemExit("Input must be CSV or parquet.")
     seen = pd.read_csv(args.seen_orders, usecols=["order_id"], dtype="string").order_id
     inputs, metadata = validate_dataset(frame, seen.dropna(), provenance)
-    manifest = json.loads((GEO_DIR / "preview_manifest.json").read_text(encoding="utf-8"))
-    prepared_path = ROOT / "artifacts/prepared/logistics_v3/manifest.json"
-    prepared = json.loads(prepared_path.read_text(encoding="utf-8"))
-    if (sha256(prepared_path) != manifest["prepared_manifest_sha256"]
-            or prepared.get("pipeline_source_sha256") != pipeline_source_hashes()):
-        raise ValueError("Prepared manifest or feature source differs from the preview")
-    geo_path = GEO_DIR / "time_geo_preview.joblib"
-    if sha256(geo_path) != manifest["model_sha256"]:
-        raise ValueError("Geography model hash mismatch")
-    geo_model = joblib.load(geo_path)
+    geo_model, manifest = load_preview()
+    benchmark = linked_results(BENCHMARK / "metrics.json", manifest)
     time_model = load_frozen_model(V1_DIR)[0]
-    benchmark = json.loads((ROOT / "artifacts/experiments/logistics_das041/metrics.json")
-                           .read_text(encoding="utf-8"))
-    if benchmark["prepared_manifest_sha256"] != manifest["prepared_manifest_sha256"]:
-        raise ValueError("Baseline training manifest differs from the preview")
     results = evaluate(inputs, metadata, geo_model, time_model, benchmark["training_prior"])
     report = {
         "dataset_id": provenance["dataset_id"],
         "input_sha256": sha256(args.input),
         "provenance_sha256": sha256(args.provenance),
+        "geography_experiment": "DAS-061",
+        "prepared_manifest_sha256": manifest["prepared_manifest_sha256"],
         "geography_model_sha256": manifest["model_sha256"],
         "observation_cutoff": provenance["observation_cutoff"],
         "independence": "Declared by data provider; requires external verification",
