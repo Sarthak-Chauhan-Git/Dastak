@@ -1,6 +1,34 @@
 # Unified Dastak order workspace
 
-## Launch
+## Docker
+
+Use Docker Desktop with Linux containers. Start in the repository root.
+The image contains the application, SQL, Python dependencies, branding and
+Streamlit settings. Compose mounts 14 local files read-only. The required
+paths are listed in [compose.yaml](../compose.yaml). Keep the trusted model
+files, metrics, manifests and Olist geolocation CSV at those paths.
+A fresh clone needs these local assets. The container scores locally and
+requires no database connection or credentials.
+
+~~~powershell
+docker compose config --quiet
+docker compose up --build -d --wait
+docker compose ps
+~~~
+
+Open [the container dashboard](http://127.0.0.1:8512). The host port is bound
+to loopback. Streamlit listens on port 8501 inside the container. The health
+check tests the server. To verify scoring, upload [the demo CSV](REPORT/demo_orders.csv)
+with Time + geography selected. Expect 24 orders, DEMO-19 at rank one and
+20 orders in budget at the default capacity. Model insights should show 93
+known late selections from historical validation.
+
+Use `docker compose logs --tail 50 dashboard` to inspect startup errors.
+Use `docker compose stop` to stop the app and `docker compose start` to resume.
+Rebuild after changing the source. The frozen model checks exact file bytes
+and package versions, so line-ending changes can cause integrity failures.
+
+## Launch with the local Python environment
 
 Run from the repository root in PowerShell:
 

@@ -1,0 +1,44 @@
+{
+  "policy": {
+    "model_version": "dastak-logistic-v1",
+    "train_cutoff_exclusive": "2018-04-01",
+    "validation_cutoff_exclusive": "2018-06-01",
+    "holdout_start_inclusive": "2018-06-01",
+    "observation_cutoff_exclusive": "2018-10-01",
+    "input_columns": [
+      "order_approved_at",
+      "order_purchase_timestamp",
+      "order_estimated_delivery_date"
+    ],
+    "daily_capacity": 20,
+    "queue": "end-of-day descending score, ascending order ID for ties",
+    "label": "valid delivery date after promised date; delivery before cutoff",
+    "unknown": "retain in queue; exclude from binary outcome metrics",
+    "selection_metric": "known late selected per review slot",
+    "threshold_diagnostic": 0.5,
+    "calibration": "none; scores are provisional ranking scores",
+    "baseline": "training prior with deterministic order ID tie breaks"
+  },
+  "versions": {
+    "python": "3.13.9",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.10.0",
+    "joblib": "1.6.0"
+  },
+  "source_sha256": {
+    "models/frozen.py": "82193409463efc5be12dc5bd84acd13ae2813d1ddb42b4c17f173e2d49d997ae",
+    "models/baseline.py": "6e111a84a3536b0de6fbbc2855414f1cfabcd58505da96d1f18072c26a43f1ff",
+    "features/engineering.py": "afe2f21990ede3d365af3c0e3fb917e69805ace724b2a6ac461eb509e89ff2e8",
+    "features/preprocessing.py": "54c963c56936ff1c34af2927b590f6b29dbdc40701835b05b3c022238689b043",
+    "data/cohorts.py": "ed780a44fe7780f90d71ce341f629bbe955a18858589836a3f43073d6ef54c6f",
+    "evaluation/queue.py": "6b93e4b2026138989da9298812b71eca133f1b9f270521ffcaafcf51f343035f",
+    "evaluation/full_queue.py": "8d000e58bef1742f2eeb954949ef4a932a9fda5c6c6a3913ef68ed4218095c3a",
+    "evaluation/calibration.py": "22e0ad6b2584c072e9b39bba017e875de4bc523e902ff7696b61af256deb8306",
+    "evaluate_holdout.py": "34e331bfee7e4e143e3292956dd0372df7459a5e67bce36a8e017f763096f13a"
+  },
+  "model_sha256": "75060cda1e66dcb0499a74eb32975f8370300075d40843fcbc3f1086cffad2f0",
+  "training_orders": 60442,
+  "training_late_rate": 0.05967704576288012,
+  "training_fingerprint_sha256": "cde76528f4cf858421a6ca0d1614e7f8210441d1e42822265e35f8d5cf30c591",
+  "estimator": "LogisticRegression(max_iter=1000, random_state=42)"
+}

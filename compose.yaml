@@ -1,0 +1,97 @@
+services:
+  dashboard:
+    build: .
+    image: dastak:demo
+    ports:
+      - "127.0.0.1:8512:8501"
+    volumes:
+      - type: bind
+        source: ./data/raw/olist_geolocation_dataset.csv
+        target: /app/data/raw/olist_geolocation_dataset.csv
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./artifacts/prepared/logistics_das061/manifest.json
+        target: /app/artifacts/prepared/logistics_das061/manifest.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./artifacts/models/dastak_logistic_v1/manifest.json
+        target: /app/artifacts/models/dastak_logistic_v1/manifest.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./artifacts/models/dastak_logistic_v1/pipeline.joblib
+        target: /app/artifacts/models/dastak_logistic_v1/pipeline.joblib
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./artifacts/experiments/logistics_das041/metrics.json
+        target: /app/artifacts/experiments/logistics_das041/metrics.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./artifacts/experiments/logistics_das041/logistic.joblib
+        target: /app/artifacts/experiments/logistics_das041/logistic.joblib
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./artifacts/experiments/logistics_das041/random_forest.joblib
+        target: /app/artifacts/experiments/logistics_das041/random_forest.joblib
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./artifacts/experiments/logistics_das041/hist_gradient_boosting.joblib
+        target: /app/artifacts/experiments/logistics_das041/hist_gradient_boosting.joblib
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./artifacts/experiments/logistics_das041/mlp.joblib
+        target: /app/artifacts/experiments/logistics_das041/mlp.joblib
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./artifacts/experiments/logistics_das061/metrics.json
+        target: /app/artifacts/experiments/logistics_das061/metrics.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./artifacts/experiments/logistics_das061/logistic.joblib
+        target: /app/artifacts/experiments/logistics_das061/logistic.joblib
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./artifacts/experiments/logistics_das061_diagnostics/preview_manifest.json
+        target: /app/artifacts/experiments/logistics_das061_diagnostics/preview_manifest.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./artifacts/experiments/logistics_das061_diagnostics/time_geo_preview.joblib
+        target: /app/artifacts/experiments/logistics_das061_diagnostics/time_geo_preview.joblib
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./artifacts/experiments/logistics_das061_diagnostics/diagnostics.json
+        target: /app/artifacts/experiments/logistics_das061_diagnostics/diagnostics.json
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s

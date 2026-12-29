@@ -1,0 +1,12 @@
+*.py text eol=lf
+*.sql text eol=lf
+*.joblib binary
+*.png binary
+*.pdf binary
+*.csv text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+Dockerfile* text eol=lf
+.dockerignore text eol=lf
+requirements-docker.txt text eol=lf
+.gitattributes text eol=lf

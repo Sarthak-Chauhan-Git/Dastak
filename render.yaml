@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: dastak-order-review
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.render
+    healthCheckPath: /_stcore/health

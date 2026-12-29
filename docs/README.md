@@ -2,9 +2,12 @@
 
 ## Start here
 
+- [Final research report and demo](REPORT/README.md)
+
 - [Project setup and launch](../README.md)
 - [Architecture](ARCHITECTURE.md)
 - [Unified workspace guide](LOGISTICS_DASHBOARD.md)
+- [Render deployment guide](RENDER.md)
 - [Current roadmap](ROADMAP.md)
 
 ## Data and models

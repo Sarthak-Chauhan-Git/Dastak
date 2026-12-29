@@ -2,6 +2,7 @@
 
 from datetime import date, datetime, time
 from html import escape
+from os import environ
 from pathlib import Path
 
 import pandas as pd
@@ -32,7 +33,8 @@ def candidate(name):
 
 @st.cache_data(show_spinner="Loading ZIP reference coordinates…")
 def coordinates():
-    return read_zip_coordinates(ROOT / "data/raw/olist_geolocation_dataset.csv")
+    path = environ.get("DASTAK_ZIP_LOOKUP", ROOT / "data/raw/olist_geolocation_dataset.csv")
+    return read_zip_coordinates(path)
 
 
 def set_state(key, value):
@@ -365,6 +367,9 @@ views = ("Order assessment", "Review queue", "Model insights")
 with st.sidebar:
     st.markdown("### Order Workspace")
     st.caption("Research preview · Scores are uncalibrated")
+    if "DASTAK_ZIP_LOOKUP" in environ:
+        st.caption("ZIP medians derived from [Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) "
+                   "· [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)")
     for label in views:
         st.button(label, key=f"nav_{label}", width="stretch",
                   type="primary" if view == label else "secondary",

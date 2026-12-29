@@ -1,0 +1,373 @@
+{
+  "prepared_manifest_sha256": "56d4ba34a2a9ba384e7857b4567079eb47592abaf293f55c056288c7721ef5d9",
+  "ablations": {
+    "full": {
+      "orders": 13844,
+      "known_outcomes": 11180,
+      "unknown_outcomes": 2664,
+      "outcome_coverage": 0.8075700664547819,
+      "known_late": 278,
+      "daily_capacity": 20,
+      "reviewed": 1160,
+      "reviewed_known": 796,
+      "reviewed_unknown": 364,
+      "reviewed_outcome_coverage": 0.6862068965517242,
+      "reviewed_known_late": 84,
+      "observed_yield": 0.07241379310344828,
+      "conditional_precision": 0.10552763819095477,
+      "conditional_recall": 0.302158273381295,
+      "known_average_precision": 0.08872308052463977,
+      "known_brier": 0.025089133695249215,
+      "train_average_precision": 0.13584909407617657,
+      "mean_score_known": 0.0621849844584053,
+      "observed_late_rate_known": 0.024865831842576028,
+      "fit_seconds": 2.71233950000169,
+      "validation_predict_seconds": 0.2596893000009004,
+      "warnings": [],
+      "iterations": [
+        56
+      ],
+      "profile": "scaled",
+      "parameters": {
+        "C": "deprecated",
+        "alpha": 1.0,
+        "class_weight": null,
+        "dual": "deprecated",
+        "fit_intercept": true,
+        "intercept_scaling": "deprecated",
+        "l1_ratio": 0.0,
+        "max_iter": 1000,
+        "random_state": 42,
+        "solver": "auto",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    "time": {
+      "orders": 13844,
+      "known_outcomes": 11180,
+      "unknown_outcomes": 2664,
+      "outcome_coverage": 0.8075700664547819,
+      "known_late": 278,
+      "daily_capacity": 20,
+      "reviewed": 1160,
+      "reviewed_known": 903,
+      "reviewed_unknown": 257,
+      "reviewed_outcome_coverage": 0.778448275862069,
+      "reviewed_known_late": 40,
+      "observed_yield": 0.034482758620689655,
+      "conditional_precision": 0.044296788482835,
+      "conditional_recall": 0.14388489208633093,
+      "known_average_precision": 0.030413858042160135,
+      "known_brier": 0.02583671218888332,
+      "train_average_precision": 0.07344023879318018,
+      "mean_score_known": 0.06331401764378891,
+      "observed_late_rate_known": 0.024865831842576028,
+      "fit_seconds": 0.6017169000042486,
+      "validation_predict_seconds": 0.11863460000313353,
+      "warnings": [],
+      "iterations": [
+        8
+      ]
+    },
+    "time_customer": {
+      "orders": 13844,
+      "known_outcomes": 11180,
+      "unknown_outcomes": 2664,
+      "outcome_coverage": 0.8075700664547819,
+      "known_late": 278,
+      "daily_capacity": 20,
+      "reviewed": 1160,
+      "reviewed_known": 805,
+      "reviewed_unknown": 355,
+      "reviewed_outcome_coverage": 0.6939655172413793,
+      "reviewed_known_late": 82,
+      "observed_yield": 0.0706896551724138,
+      "conditional_precision": 0.10186335403726708,
+      "conditional_recall": 0.2949640287769784,
+      "known_average_precision": 0.07919356824918103,
+      "known_brier": 0.02512162182779144,
+      "train_average_precision": 0.11967051236539278,
+      "mean_score_known": 0.061935579052587994,
+      "observed_late_rate_known": 0.024865831842576028,
+      "fit_seconds": 0.6487354999990202,
+      "validation_predict_seconds": 0.07048249999934342,
+      "warnings": [],
+      "iterations": [
+        30
+      ]
+    },
+    "time_geo": {
+      "orders": 13844,
+      "known_outcomes": 11180,
+      "unknown_outcomes": 2664,
+      "outcome_coverage": 0.8075700664547819,
+      "known_late": 278,
+      "daily_capacity": 20,
+      "reviewed": 1160,
+      "reviewed_known": 780,
+      "reviewed_unknown": 380,
+      "reviewed_outcome_coverage": 0.6724137931034483,
+      "reviewed_known_late": 93,
+      "observed_yield": 0.08017241379310344,
+      "conditional_precision": 0.11923076923076924,
+      "conditional_recall": 0.3345323741007194,
+      "known_average_precision": 0.0927114240592108,
+      "known_brier": 0.024951269032013057,
+      "train_average_precision": 0.1286440689228453,
+      "mean_score_known": 0.06217193240036454,
+      "observed_late_rate_known": 0.024865831842576028,
+      "fit_seconds": 0.6169416999982786,
+      "validation_predict_seconds": 0.10456169999815756,
+      "warnings": [],
+      "iterations": [
+        25
+      ]
+    },
+    "no_geo": {
+      "orders": 13844,
+      "known_outcomes": 11180,
+      "unknown_outcomes": 2664,
+      "outcome_coverage": 0.8075700664547819,
+      "known_late": 278,
+      "daily_capacity": 20,
+      "reviewed": 1160,
+      "reviewed_known": 826,
+      "reviewed_unknown": 334,
+      "reviewed_outcome_coverage": 0.7120689655172414,
+      "reviewed_known_late": 39,
+      "observed_yield": 0.03362068965517241,
+      "conditional_precision": 0.04721549636803874,
+      "conditional_recall": 0.14028776978417265,
+      "known_average_precision": 0.03905278153289054,
+      "known_brier": 0.026276014484182666,
+      "train_average_precision": 0.08918918068269902,
+      "mean_score_known": 0.06585088545272443,
+      "observed_late_rate_known": 0.024865831842576028,
+      "fit_seconds": 1.0711117000028025,
+      "validation_predict_seconds": 0.12707290000253124,
+      "warnings": [],
+      "iterations": [
+        44
+      ]
+    },
+    "no_product": {
+      "orders": 13844,
+      "known_outcomes": 11180,
+      "unknown_outcomes": 2664,
+      "outcome_coverage": 0.8075700664547819,
+      "known_late": 278,
+      "daily_capacity": 20,
+      "reviewed": 1160,
+      "reviewed_known": 774,
+      "reviewed_unknown": 386,
+      "reviewed_outcome_coverage": 0.6672413793103448,
+      "reviewed_known_late": 86,
+      "observed_yield": 0.07413793103448275,
+      "conditional_precision": 0.1111111111111111,
+      "conditional_recall": 0.30935251798561153,
+      "known_average_precision": 0.09077173819247451,
+      "known_brier": 0.025043957591165993,
+      "train_average_precision": 0.1291772443099416,
+      "mean_score_known": 0.06266893930394972,
+      "observed_late_rate_known": 0.024865831842576028,
+      "fit_seconds": 0.7798927000039839,
+      "validation_predict_seconds": 0.11725999999907799,
+      "warnings": [],
+      "iterations": [
+        40
+      ]
+    }
+  },
+  "paired_bootstrap": {
+    "full_minus_no_geo": {
+      "days": 58,
+      "yield_difference": 0.03879310344827586,
+      "bootstrap_95_interval": [
+        0.021551724137931036,
+        0.057780172413792984
+      ]
+    },
+    "full_minus_no_product": {
+      "days": 58,
+      "yield_difference": -0.0017241379310344827,
+      "bootstrap_95_interval": [
+        -0.009482758620689655,
+        0.005172413793103448
+      ]
+    },
+    "time_geo_minus_time": {
+      "days": 58,
+      "yield_difference": 0.045689655172413794,
+      "bootstrap_95_interval": [
+        0.022392241379310347,
+        0.0706896551724138
+      ]
+    },
+    "time_geo_minus_customer": {
+      "days": 58,
+      "yield_difference": 0.009482758620689655,
+      "bootstrap_95_interval": [
+        0.0034482758620689655,
+        0.015517241379310345
+      ]
+    }
+  },
+  "calibration": {
+    "april_mature_rows": 4279,
+    "may_rows": 7066,
+    "may_known": 4631,
+    "sigmoid_slope": 1.5030086243409968,
+    "sigmoid_intercept": -0.27164217402338003,
+    "may_raw": {
+      "orders": 7066,
+      "known_outcomes": 4631,
+      "unknown_outcomes": 2435,
+      "outcome_coverage": 0.6553920181149165,
+      "known_late": 40,
+      "daily_capacity": 20,
+      "reviewed": 620,
+      "reviewed_known": 294,
+      "reviewed_unknown": 326,
+      "reviewed_outcome_coverage": 0.47419354838709676,
+      "reviewed_known_late": 5,
+      "observed_yield": 0.008064516129032258,
+      "conditional_precision": 0.017006802721088437,
+      "conditional_recall": 0.125,
+      "known_average_precision": 0.019567762388594916,
+      "known_brier": 0.012773352276689331
+    },
+    "may_calibrated": {
+      "orders": 7066,
+      "known_outcomes": 4631,
+      "unknown_outcomes": 2435,
+      "outcome_coverage": 0.6553920181149165,
+      "known_late": 40,
+      "daily_capacity": 20,
+      "reviewed": 620,
+      "reviewed_known": 294,
+      "reviewed_unknown": 326,
+      "reviewed_outcome_coverage": 0.47419354838709676,
+      "reviewed_known_late": 5,
+      "observed_yield": 0.008064516129032258,
+      "conditional_precision": 0.017006802721088437,
+      "conditional_recall": 0.125,
+      "known_average_precision": 0.019567762388594916,
+      "known_brier": 0.008787810891476264
+    },
+    "may_mean_raw_known": 0.06357059130611727,
+    "may_mean_calibrated_known": 0.015734120680812043,
+    "may_observed_rate_known": 0.008637443316778234
+  },
+  "coverage_slices": [
+    {
+      "dimension": "month",
+      "slice": "2018-04",
+      "orders": 6778,
+      "unknown": 229,
+      "reviewed": 540,
+      "reviewed_unknown": 38,
+      "known_late": 238
+    },
+    {
+      "dimension": "month",
+      "slice": "2018-05",
+      "orders": 7066,
+      "unknown": 2435,
+      "reviewed": 620,
+      "reviewed_unknown": 326,
+      "known_late": 40
+    },
+    {
+      "dimension": "distance_band",
+      "slice": "(-inf, 100.0]",
+      "orders": 2888,
+      "unknown": 333,
+      "reviewed": 69,
+      "reviewed_unknown": 17,
+      "known_late": 44
+    },
+    {
+      "dimension": "distance_band",
+      "slice": "(100.0, 500.0]",
+      "orders": 5428,
+      "unknown": 1034,
+      "reviewed": 279,
+      "reviewed_unknown": 87,
+      "known_late": 64
+    },
+    {
+      "dimension": "distance_band",
+      "slice": "(1000.0, 2000.0]",
+      "orders": 1242,
+      "unknown": 345,
+      "reviewed": 284,
+      "reviewed_unknown": 95,
+      "known_late": 44
+    },
+    {
+      "dimension": "distance_band",
+      "slice": "(2000.0, inf]",
+      "orders": 767,
+      "unknown": 246,
+      "reviewed": 228,
+      "reviewed_unknown": 63,
+      "known_late": 55
+    },
+    {
+      "dimension": "distance_band",
+      "slice": "(500.0, 1000.0]",
+      "orders": 3424,
+      "unknown": 671,
+      "reviewed": 283,
+      "reviewed_unknown": 98,
+      "known_late": 69
+    },
+    {
+      "dimension": "distance_band",
+      "slice": "missing",
+      "orders": 95,
+      "unknown": 35,
+      "reviewed": 17,
+      "reviewed_unknown": 4,
+      "known_late": 2
+    },
+    {
+      "dimension": "promise_band",
+      "slice": "(14.0, 28.0]",
+      "orders": 8692,
+      "unknown": 1467,
+      "reviewed": 867,
+      "reviewed_unknown": 228,
+      "known_late": 203
+    },
+    {
+      "dimension": "promise_band",
+      "slice": "(2.0, 7.0]",
+      "orders": 109,
+      "unknown": 12,
+      "reviewed": 10,
+      "reviewed_unknown": 2,
+      "known_late": 3
+    },
+    {
+      "dimension": "promise_band",
+      "slice": "(28.0, inf]",
+      "orders": 3138,
+      "unknown": 1060,
+      "reviewed": 234,
+      "reviewed_unknown": 123,
+      "known_late": 31
+    },
+    {
+      "dimension": "promise_band",
+      "slice": "(7.0, 14.0]",
+      "orders": 1905,
+      "unknown": 125,
+      "reviewed": 49,
+      "reviewed_unknown": 11,
+      "known_late": 41
+    }
+  ]
+}

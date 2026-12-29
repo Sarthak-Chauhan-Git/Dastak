@@ -9,31 +9,31 @@
 
 Add your own evidence and reasons as you build. Revisit decisions when data contradicts assumptions.
 
-## 2026-12-27 — Evaluate promised lead time
+## 2026-12-27 â€” Evaluate promised lead time
 
 The published Olist field description identifies the estimate as communicated at purchase. Include calendar-day lead from approval as an opt-in benchmark feature. The extract lacks promise revision history, so the original-promise assumption remains unverified. Excluding the feature is the conservative alternative if that assumption cannot be supported. Item aggregates remain excluded until their timing is established.
 
-## 2026-12-27 — Defer composition and geography features
+## 2026-12-27 â€” Defer composition and geography features
 
 The training audit found strong coverage and multi-seller orders. The extract lacks approval-time item and seller-assignment history. Exclude composition and geography from the model until point-in-time availability is supported. A future experiment could use an explicitly documented snapshot assumption, with separate results and limitations.
 
-## 2026-12-27 — Evaluate fixed follow-up windows
+## 2026-12-27 â€” Evaluate fixed follow-up windows
 
 **Proposed.** Use a 30-day window as a sensitivity analysis while retaining the current model policy. Fourteen days excludes many deliveries and 60 days leaves very few validation orders with complete follow-up. Fixed follow-up still selects orders delivered within the window. A longer validation period or an explicit gap is an alternative for evaluating longer horizons. See [the audit and proposal](BASELINE_RESEARCH.md#followup_policy).
 
-## 2026-12-27 — Evaluate the full approval queue
+## 2026-12-27 â€” Evaluate the full approval queue
 
 **Proposed.** Rank all approvals in a daily batch, with 20 review slots and deterministic ties. Report outcome coverage and conditional metrics separately. Ranking only labelled orders can overstate operational performance. An online queue is an alternative that requires review-time and cancellation-event data. See [the policy](BASELINE_RESEARCH.md#operational_evaluation).
 
-## 2026-12-27 — Retain logistic regression as the provisional candidate
+## 2026-12-27 â€” Retain logistic regression as the provisional candidate
 
 The full validation queue benchmark favored logistic regression on observed yield and known-outcome average precision. The constant prior had a lower Brier score. Keep logistic as the candidate for calibration and error analysis, with tree models as comparators. The fixed parameters, missing outcomes and repeated validation use limit the conclusion. See [the benchmark](BASELINE_RESEARCH.md#full_queue_benchmark).
 
-## 2026-12-27 — Use logistic scores provisionally for ranking
+## 2026-12-27 â€” Use logistic scores provisionally for ranking
 
 Validation diagnostics show overprediction on known outcomes and zero known positives at a 0.5 threshold. Retain capacity-based ranking for the provisional candidate. Defer calibration until a separate chronological calibration and evaluation policy is available. Missing outcomes limit interpretation. See [the analysis](BASELINE_RESEARCH.md#calibration_analysis).
 
-## 2026-12-27 — Freeze logistic v1 and the held-out policy
+## 2026-12-27 â€” Freeze logistic v1 and the held-out policy
 
 Freeze the training-only logistic pipeline and evaluate it against the training prior. Retaining the original fit preserves the validation comparison. The exclusive 2018-10-01 observation cutoff is provisional because the extract snapshot time is unverified. Refitting on training plus validation is an alternative that would change the evaluated model. See [the frozen policy](FROZEN_MODEL_POLICY.md).
 
@@ -90,7 +90,7 @@ cohort with documented point-in-time features. A guarded evaluator checks
 schema, dates, overlap and artifact hashes. These checks cannot establish
 independence on their own. See [the audit](INDEPENDENT_EVALUATION.md).
 
-## 2026-12-28 — Keep a robust-preprocessing logistic candidate separate
+## 2026-12-28 â€” Keep a robust-preprocessing logistic candidate separate
 
 The full logistic model extrapolated a 52-item order far outside the training
 count range and standardized rare missing-measurement flags into extreme
@@ -102,3 +102,11 @@ as an explicit experimental option instead of replacing the original model.
 Log-transforming counts and adding a separate operational warning are
 alternatives. A fresh independent cohort is still required; no score is
 hard-coded or claimed calibrated.
+
+## 2026-12-29 — Deploy from the public project repository
+
+Use one GitHub repository and a standalone Render Dockerfile. A clean checkout
+contains the curated model files and ZIP medians needed for inference. This
+simplifies portfolio updates and makes the assets downloadable. A private
+registry would limit direct downloads and require a separate publishing step.
+The raw dataset and row-level experiment outputs stay local.

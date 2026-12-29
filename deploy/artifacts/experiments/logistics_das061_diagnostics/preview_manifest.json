@@ -1,0 +1,20 @@
+{
+  "status": "experimental_preview",
+  "model_sha256": "eeea39a9988c1549433c6fc3cf7011b22c8902255acb78ccc4c5807d94656058",
+  "prepared_manifest_sha256": "56d4ba34a2a9ba384e7857b4567079eb47592abaf293f55c056288c7721ef5d9",
+  "features": [
+    "approval_hour_cos",
+    "approval_hour_sin",
+    "approval_lag_hours",
+    "approval_lag_invalid",
+    "approval_weekday_cos",
+    "approval_weekday_sin",
+    "cross_state_fraction",
+    "customer_state",
+    "distance_coverage",
+    "max_distance_km",
+    "mean_item_distance_km",
+    "promised_lead_days"
+  ],
+  "limitations": "Seller assignment and location timing are unverified"
+}

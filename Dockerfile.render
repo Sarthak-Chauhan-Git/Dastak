@@ -1,0 +1,20 @@
+FROM python:3.13.9-slim
+WORKDIR /app
+ENV	PYTHONPATH=/app/src:/app
+COPY requirements-docker.txt ./
+RUN python -m pip install --no-cache-dir -r requirements-docker.txt
+
+COPY src/ ./src/
+COPY dashboard/ ./dashboard/
+COPY sql/ ./sql/
+COPY .streamlit/ ./.streamlit/
+COPY logo.png ./
+
+COPY deploy/artifacts/ /app/artifacts/
+COPY deploy/zip_medians.csv /app/zip_medians.csv
+USER 10001:10001
+ENV HOME=/tmp
+ENV DASTAK_ZIP_LOOKUP=/app/zip_medians.csv
+ENV OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+EXPOSE 10000
+CMD ["sh", "-c", "exec python -m streamlit run dashboard/app.py --server.address=0.0.0.0 --server.port=${PORT:-10000} --server.headless=true --browser.gatherUsageStats=false"]

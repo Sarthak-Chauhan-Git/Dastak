@@ -1,8 +1,27 @@
-# Dastak (10तक)
+# Dastak (10à¤¤à¤•)
 
 A placement-oriented ML workspace for estimating late-delivery risk at order approval and prioritizing a limited daily review queue. This is a local research demonstration, not a validated logistics service.
 
-## Run on Windows
+## Try the portfolio demo
+
+Use the [presentation](docs/REPORT/Dastak.pdf), [walkthrough](docs/REPORT/README.md)
+and [synthetic CSV](docs/REPORT/demo_orders.csv). For a fresh clone, build the
+self-contained image using the [Render guide](docs/RENDER.md). The published
+[demo assets](deploy/README.md) include the trained pipelines and attributed ZIP medians.
+
+## Run with Docker Desktop and local development assets
+
+Start Docker Desktop in Linux container mode. From the repository root run
+
+~~~powershell
+docker compose up --build -d --wait
+~~~
+
+Open [Dastak on port 8512](http://127.0.0.1:8512). The local model files and
+ZIP lookup must be present before launch. See the [Docker guide](docs/LOGISTICS_DASHBOARD.md#docker)
+and [demo walkthrough](docs/REPORT/README.md).
+
+## Run on Windows without Docker
 
 Use the existing Python 3.13.9 virtual environment from the repository root.
 

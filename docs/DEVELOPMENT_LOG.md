@@ -68,6 +68,9 @@ One entry per task; short reasons only. Read with [roadmap](ROADMAP.md) and [dec
 | DAS-060 | Compact comparison and restore theme toggle | Completed | 3 | 2026-12-28 |
 | DAS-061 | Stabilize extreme-count logistic scoring | Completed | 10 | 2026-12-28 |
 | DAS-062 | Align geography preview and evaluator | Completed | 6 | 2026-12-29 |
+| DAS-063 | Prepare placement report and demo | Completed | 6 | 2026-12-29 |
+| DAS-064 | Package the local demo with Docker | Completed | 6 | 2026-12-29 |
+| DAS-065 | Prepare Render deployment | In progress | 27 | 2026-12-29 |
 
 ## DAS-001 — Initial repository and Python environment
 
@@ -1541,6 +1544,106 @@ One entry per task; short reasons only. Read with [roadmap](ROADMAP.md) and [dec
 
 ---
 
+## DAS-063 — Prepare placement report and demo
+
+- **Status** Completed on 2026-12-29.
+- **Why now** The dashboard and evaluator share the verified DAS-061 candidate.
+- **Why needed** Demonstrate daily ranking and explain validation results.
+- **Result** Five presentation pages, a feature chart, a walkthrough and a synthetic batch.
+- **Feature files changed** 6.
+
+| File | Action | Reason |
+|---|---|---|
+| docs/REPORT/Dastak.pdf | Added | Present the workflow, results and limitations. |
+| docs/REPORT/feature_comparison.png | Added | Show DAS-061 feature comparisons for slides. |
+| docs/REPORT/demo_orders.csv | Added | Exercise the daily budget with 24 synthetic orders. |
+| docs/REPORT/README.md | Added | Document the demo, metrics and interview practice. |
+| docs/README.md | Modified | Link the report. |
+| docs/ROADMAP.md | Modified | Record the reproducible demo. |
+
+- **Tracking update** docs/DEVELOPMENT_LOG.md.
+- **Verification** Checked five PDF pages, chart rendering and local report links. The actual CSV parser, ZIP lookup, saved model and ranker processed 24 orders with 20 selected and four outside the budget. All 24 scored below 0.5. Git diff --check passed. Documentation and fixture only.
+- **Limitation** Validation was reused. Independent evaluation requires new orders and approval-time records.
+- **Commit** Pending commit. The preceding demo milestone was published as 0d82c9d.
+- **Suggested commit** `docs: add Dastak placement report and synthetic demo`
+- **Next task** Evaluate a fresh cohort once source evidence is available.
+
+---
+
+## DAS-064 — Package the local demo with Docker
+
+- **Status** Completed on 2026-12-29.
+- **Why now** The local demo needs a reproducible runtime.
+- **Why needed** Match the frozen model environment on Linux.
+- **Result** Built dastak:dev and launched the dashboard image dastak:demo on localhost port 8512.
+- **Feature files changed** 6 including developer additions.
+
+| File | Action | Reason |
+|---|---|---|
+| Dockerfile | Added by developer and modified | Build the app with pinned dependencies and run Streamlit as a non-root user. |
+| requirements-docker.txt | Added by developer | Pin runtime packages. |
+| .dockerignore | Added by developer | Exclude credentials, local data, models and caches. |
+| compose.yaml | Added | Mount 14 required files read-only and check server health. |
+| README.md | Modified | Add the Docker launch command. |
+| docs/LOGISTICS_DASHBOARD.md | Modified | Explain prerequisites, smoke checks and lifecycle commands. |
+
+- **Tracking update** docs/DEVELOPMENT_LOG.md.
+- **Verification** Docker build passed. A temporary container imported psycopg and printed Python 3.13.9, Streamlit 1.69.0, scikit-learn 1.10.0, pandas 3.1.2 and joblib 1.6.0.
+- **Container verification** Compose config passed. The dashboard was healthy and the host endpoint returned ok. All 14 mounts were read-only. Seven models scored 24 synthetic orders. Geography ranked DEMO-19 first and selected 20 of 24. AppTest verified queue rendering and 93 known late selections in insights. Full pytest passed 85 tests. Ruff and git diff --check passed.
+- **Limitation** The local files must be supplied separately. The health endpoint checks server availability.
+- **Commit** Pending commit.
+- **Suggested commit** `feat: package Dastak dashboard with Docker Compose`
+- **Next task** DAS-065 — Review hosting options and dataset terms before public deployment.
+
+---
+
+## DAS-065 — Prepare Render deployment
+
+- **Status** In progress on 2026-12-29. Local image verified. Public GitHub deployment approved. Render activation pending.
+- **Why now** The local Compose mounts are unavailable on Render.
+- **Why needed** Supply the trusted assets within the free service memory limit.
+- **Result** Built dastak:render with 13 artifact files and 19,015 ZIP medians. The ignored bundle is under artifacts/render-hnuu4nb0.
+- **Feature files changed** 27.
+
+| File | Action | Reason |
+|---|---|---|
+| Dockerfile.render | Added | Package the curated assets and read Render's PORT. |
+| scripts/prepare_render.py | Added | Verify models, prepare the compact lookup and check coordinate equality. |
+| dashboard/app.py | Modified | Read the optional packaged lookup and display Olist attribution. |
+| docs/RENDER.md | Added | Document build, hosting, verification and data terms. |
+| docs/README.md | Modified | Link the deployment guide. |
+| .gitignore | Modified | Allow public model files under deploy. |
+| .gitattributes | Added | Normalize text and preserve binary artifacts. |
+| render.yaml | Added | Define the free web service and health check. |
+| docs/DECISION_LOG.md | Modified | Record the public deployment decision. |
+| README.md | Modified | Link the public demo setup. |
+| docs/ROADMAP.md | Modified | Track hosting progress. |
+| docs/REPORT/README.md | Modified | Explain the deployment assets. |
+| deploy/artifacts/experiments/logistics_das041/hist_gradient_boosting.joblib | Added | Provide the fitted scoring pipeline. |
+| deploy/artifacts/experiments/logistics_das041/logistic.joblib | Added | Provide the fitted scoring pipeline. |
+| deploy/artifacts/experiments/logistics_das041/metrics.json | Added | Supply model metadata and evaluation evidence. |
+| deploy/artifacts/experiments/logistics_das041/mlp.joblib | Added | Provide the fitted scoring pipeline. |
+| deploy/artifacts/experiments/logistics_das041/random_forest.joblib | Added | Provide the fitted scoring pipeline. |
+| deploy/artifacts/experiments/logistics_das061/logistic.joblib | Added | Provide the fitted scoring pipeline. |
+| deploy/artifacts/experiments/logistics_das061/metrics.json | Added | Supply model metadata and evaluation evidence. |
+| deploy/artifacts/experiments/logistics_das061_diagnostics/diagnostics.json | Added | Supply model metadata and evaluation evidence. |
+| deploy/artifacts/experiments/logistics_das061_diagnostics/preview_manifest.json | Added | Supply model metadata and evaluation evidence. |
+| deploy/artifacts/experiments/logistics_das061_diagnostics/time_geo_preview.joblib | Added | Provide the fitted scoring pipeline. |
+| deploy/artifacts/models/dastak_logistic_v1/manifest.json | Added | Supply model metadata and evaluation evidence. |
+| deploy/artifacts/models/dastak_logistic_v1/pipeline.joblib | Added | Provide the fitted scoring pipeline. |
+| deploy/artifacts/prepared/logistics_das061/manifest.json | Added | Supply model metadata and evaluation evidence. |
+| deploy/README.md | Added | Credit the dataset and document terms. |
+| deploy/zip_medians.csv | Added | Supply 19,015 ZIP medians. |
+
+- **Tracking update** docs/DEVELOPMENT_LOG.md.
+- **Verification** 85 tests passed. Ruff and git diff --check passed. The local image returned ok on port 8513 with PORT=10000. AppTest scored 24 synthetic orders across seven models under a 512 MiB limit. Peak process RSS was 268 MiB. The queue and insights rendered successfully. A clean staged Git export also built and passed all seven scoring checks with 24 orders under 512 MiB.
+- **Limitation** Single-session verification only. Render account authorization is pending.
+- **Commit** Pending commit.
+- **Suggested commit** `feat: publish self-contained Dastak demo for Render`
+- **Next step** Authorize the Render Blueprint, then verify a public demo using synthetic orders.
+
+---
+
 ## Entry template — append for each new task
 
 ### DAS-NNN — Task title
@@ -1562,4 +1665,4 @@ One entry per task; short reasons only. Read with [roadmap](ROADMAP.md) and [dec
 - **Commit:** Actual SHA or pending.
 - **Next task:** Short title — one-line reason.
 
-Update the index after every task. For tasks without file changes, record 0 and explain why. Preserve historical entries; never invent paths, test results or counts. 
+Update the index after every task. For tasks without file changes, record 0 and explain why. Preserve historical entries; never invent paths, test results or counts.

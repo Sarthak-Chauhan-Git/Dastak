@@ -1,5 +1,5 @@
 # ==========================================
-# DASTAK — Python AI/ML Project
+# DASTAK â€” Python AI/ML Project
 # ==========================================
 
 # Virtual environments
@@ -142,3 +142,5 @@ node_modules/
 .next/
 .nuxt/
 .vite/
+# Only the curated public demo pipelines belong in Git.
+!/deploy/artifacts/**/*.joblib
