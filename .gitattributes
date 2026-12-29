@@ -10,3 +10,5 @@ Dockerfile* text eol=lf
 .dockerignore text eol=lf
 requirements-docker.txt text eol=lf
 .gitattributes text eol=lf
+# The preview verifies the exact training manifest bytes.
+deploy/artifacts/prepared/logistics_das061/manifest.json -text

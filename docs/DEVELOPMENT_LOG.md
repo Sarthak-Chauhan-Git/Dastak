@@ -71,6 +71,7 @@ One entry per task; short reasons only. Read with [roadmap](ROADMAP.md) and [dec
 | DAS-063 | Prepare placement report and demo | Completed | 6 | 2026-12-29 |
 | DAS-064 | Package the local demo with Docker | Completed | 6 | 2026-12-29 |
 | DAS-065 | Prepare Render deployment | In progress | 27 | 2026-12-29 |
+| DAS-066 | Restore live model verification | In progress | 2 | 2026-12-29 |
 
 ## DAS-001 — Initial repository and Python environment
 
@@ -1643,6 +1644,25 @@ One entry per task; short reasons only. Read with [roadmap](ROADMAP.md) and [dec
 - **Next step** Authorize the Render Blueprint, then verify a public demo using synthetic orders.
 
 ---
+
+## DAS-066 — Restore live model verification
+
+- **Status** In progress on 2026-12-29. Live retest pending.
+- **Why now** Render served c0df56e and returned ok for health, but scoring and insights failed.
+- **Why needed** Git normalized the prepared manifest to LF, changing its SHA-256. All four source hashes matched.
+- **Result** Restored the exact manifest bytes. The earlier Windows checkout test missed the Git blob mismatch.
+- **Feature files changed** 2.
+
+| File | Action | Reason |
+|---|---|---|
+| .gitattributes | Modified | Preserve the verified manifest bytes during checkout. |
+| deploy/artifacts/prepared/logistics_das061/manifest.json | Modified | Restore original CRLF bytes to match the preview hash. |
+
+- **Tracking update** docs/DEVELOPMENT_LOG.md.
+- **Verification** Git archive hash matched. Docker build and AppTest passed with 24 synthetic orders, seven models, queue and insights under 512 MiB.
+- **Commit** Pending commit.
+- **Suggested commit** fix: preserve exact training manifest bytes for Render
+- **Next task** Verify live scoring, queue and insights after redeployment.
 
 ## Entry template — append for each new task
 
