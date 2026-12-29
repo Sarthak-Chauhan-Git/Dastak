@@ -9,6 +9,7 @@ COPY dashboard/ ./dashboard/
 COPY sql/ ./sql/
 COPY .streamlit/ ./.streamlit/
 COPY logo.png ./
+COPY docs/REPORT/demo_orders.csv ./docs/REPORT/
 
 COPY deploy/artifacts/ /app/artifacts/
 COPY deploy/zip_medians.csv /app/zip_medians.csv

@@ -1,6 +1,6 @@
 # Chronological split policy
 
-Audited 2026-12-26 against the local PostgreSQL `dastak` schema using read-only queries. This policy defines candidate cohorts for the first baseline. No model or preprocessing has been fitted.
+Audited 2026-12-26 against the local PostgreSQL `dastak` schema using read-only queries. This historical policy defines the original candidate cohorts before training. See the [current pipeline](TRAINING_PIPELINE.md) for fitted preprocessing and cohort counts.
 
 ## Boundaries
 

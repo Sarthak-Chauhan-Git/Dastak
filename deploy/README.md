@@ -1,7 +1,7 @@
 # Public demo assets
 
 The seven fitted pipelines and their metrics and manifests support local scoring.
-The default model is the DAS-061 time and geography preview. See the
+The [hosted workspace](https://dastak-order-review.onrender.com) uses this bundle. The default model is the DAS-061 time and geography preview. See the
 [validation report](../docs/REPORT/README.md) for results and limitations.
 Only deserialize trusted joblib files.
 

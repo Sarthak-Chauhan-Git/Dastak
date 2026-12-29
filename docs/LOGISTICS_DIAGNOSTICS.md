@@ -1,5 +1,7 @@
 # DAS-042 logistics diagnostics
 
+This is the historical DAS-042 run. The [current DAS-061 preview](REPORT/README.md) selected 93 known late orders, compared with 90 here.
+
 ## Feature ablation
 
 All models use the same mature training cohort and April–May validation queue.

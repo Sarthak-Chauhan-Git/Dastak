@@ -1,10 +1,14 @@
 """Lightweight light and dark styling for the Dastak workspace."""
 
 from base64 import b64encode
+from functools import lru_cache
 from io import BytesIO
+from pathlib import Path
 from urllib.parse import quote
 
 import streamlit as st
+
+from dashboard.branding import load_brand_images
 
 
 def _cursor(light, mid, dark, fallback="default"):
@@ -82,17 +86,41 @@ button:focus-visible, input:focus-visible {outline: 2px solid var(--accent); out
 .st-key-workspace_header [data-testid="stColumn"] {min-width:0!important;}
 
 .st-key-workspace_header [data-testid="stColumn"]:last-child {flex:0 0 76px!important;}
+.st-key-workspace_header [data-testid="stColumn"]:nth-child(2) {flex:0 0 32px!important;}
+.st-key-workspace_header {position:relative;z-index:4;}
+.workspace-help {position:relative;display:flex;justify-content:center;}
+.workspace-help summary {display:grid;place-items:center;width:30px;height:30px;
+    list-style:none;border-radius:50%;border:1px solid var(--line);background:var(--glass);
+    color:var(--accent);font:600 1rem Georgia,serif;cursor:pointer;}
+.workspace-help summary::-webkit-details-marker {display:none;}
+.workspace-help summary:focus-visible {outline:2px solid var(--accent);outline-offset:3px;}
+.workspace-help:is(:hover,:has(details[open])) summary {background:var(--primary);color:var(--on-primary);}
+.workspace-help .help-panel {position:absolute;top:100%;right:-90px;z-index:5;
+    width:min(365px,calc(100vw - 2rem));padding:1rem 1.2rem;border:1px solid var(--line);
+    border-radius:16px;box-shadow:0 10px 32px var(--shadow);background:var(--sheet);
+    font-size:.9rem;line-height:1.45;color:var(--ink);max-height:calc(100dvh - 100px);overflow:auto;}
+.workspace-help .help-panel p {margin:.55rem 0 0;}
+.workspace-help .help-panel ol {margin:.6rem 0;padding-left:1.2rem;}
+.workspace-help .help-panel li {margin:.35rem 0;}
+.workspace-help .help-panel {display:none;}
+.workspace-help:is(:hover,:has(details[open])) .help-panel {display:block;}
+@media (max-width:600px) {
+    .st-key-workspace_header [data-testid="stHorizontalBlock"] {gap:.45rem;}
+    .workspace-help .help-panel {right:-82px;}
+}
 .st-key-workspace_header h1 {font-size:clamp(1.4rem,2.5vw,2.2rem);}
-.st-key-theme_switch button {width:76px;height:38px;position:relative;border-radius:30px!important;
-    background:linear-gradient(125deg,var(--rim),var(--glass));backdrop-filter:blur(10px);
+.stApp .st-key-theme_switch button:not(:disabled) {width:76px;height:38px;position:relative;
+    border-radius:30px!important;border:1px solid var(--line)!important;
+    background:linear-gradient(125deg,var(--rim),var(--glass))!important;backdrop-filter:blur(10px);
     box-shadow:inset 0 1px 2px #ffffff88,0 4px 15px var(--shadow);}
 .st-key-theme_switch button p {font-size:0;}
 .st-key-theme_switch button::before {content:var(--symbol);position:absolute;display:grid;
     place-items:center;left:3px;top:2px;width:32px;height:32px;border-radius:50%;
     background:linear-gradient(135deg,#a78bfa,#5b21d6);color:white;font-size:20px;
-    box-shadow:0 2px 6px #42168366;transform:translateX(var(--shift));transition:transform .32s ease;}
+    box-shadow:0 2px 6px #42168366;transform:translateX(var(--shift));
+    transition:transform .24s cubic-bezier(.2,.8,.2,1);}
 @media (min-width:1100px) and (min-height:660px) {
-    [data-testid="stMain"] {overflow:hidden!important;}
+    [data-testid="stMain"]:not(:has(.d-comparison)) {overflow:hidden!important;}
     .block-container {padding: .65rem 1.5rem .5rem;}
     .block-container [data-testid="stVerticalBlock"] {gap:.45rem;}
     [data-testid="stForm"] {padding:.65rem 1rem;}
@@ -145,8 +173,10 @@ button[aria-label$="sidebar"]:active {transform:scale(.96);}
 .review-grid th,.metrics-grid th {background:var(--field);color:var(--muted);font-weight:600;}
 .review-grid td,.review-grid th,.metrics-grid td,.metrics-grid th {padding:.55rem .45rem;
     border-bottom:1px solid var(--line);overflow-wrap:anywhere;}
-.review-grid th {position:sticky;top:0;z-index:1;}
-.review-grid td:nth-child(5) {color:var(--risk);font-weight:700;}
+.review-grid th {position:sticky;top:0;z-index:1;text-align:left;}
+.review-grid :is(th,td) {white-space:nowrap;padding:.5rem .6rem;}
+.review-grid td:nth-child(4) {color:var(--risk);font-weight:700;}
+.review-grid td:nth-child(2) {max-width:14rem;white-space:normal;}
 .review-grid tr:hover td {background:var(--field);}
 .st-key-queue_table {border-radius:14px;border:1px solid var(--line);overflow:auto;
     scrollbar-width:none;min-height:74px;}
@@ -154,7 +184,13 @@ button[aria-label$="sidebar"]:active {transform:scale(.96);}
 .st-key-queue_table [data-testid="stHtml"] {width:100%;}
 .empty-state {background:var(--field);color:var(--ink);border:1px solid var(--line);
     padding:.9rem 1rem;border-radius:12px;line-height:1.5;}
-[data-testid="stDialog"] [role="dialog"]:has(.metrics-grid) h2 {min-height:0;padding:.85rem 1.2rem;}
+[data-testid="stDialog"] [role="dialog"]:has(.metrics-grid) {
+    max-width:calc(100vw - 2rem);max-height:90dvh;overflow-y:auto;color:var(--ink);}
+[data-testid="stDialog"] [role="dialog"]:has(.metrics-grid) h2 {
+    min-height:0;padding:.85rem 1.2rem;color:var(--ink);}
+.metrics-grid {table-layout:fixed;}
+.metrics-grid :is(td,th):not(:first-child) {overflow-wrap:normal;}
+.metrics-grid td:not(:first-child) {white-space:nowrap;}
 .metrics-summary {color:var(--muted);font-size:.85rem;margin-bottom:.55rem;}
 .metrics-grid td,.metrics-grid th {padding:.45rem .45rem;}
 .metrics-grid :is(th,td):not(:first-child) {text-align:right; font-variant-numeric:tabular-nums;}
@@ -162,16 +198,23 @@ button[aria-label$="sidebar"]:active {transform:scale(.96);}
 .metrics-grid tbody tr:last-child td {border-bottom:0;}
 @media (max-width:600px) {
     .metrics-grid td,.metrics-grid th {padding:.45rem .25rem;font-size:.76rem;}
-    .metrics-grid th:first-child {width:38%;}
+    .metrics-grid th:first-child {width:36%;}
+    .metrics-grid :is(th,td):not(:first-child) {overflow-wrap:anywhere;}
+    .metrics-grid td:not(:first-child) {white-space:normal;}
+    .d-bar {grid-template-columns:minmax(0,1fr) 2rem;gap:.25rem .6rem;}
+    .d-bar .d-meter {grid-row:2;grid-column:1/-1;}
+    .d-bar b {text-align:right;}
 }
 @media (min-width:1100px) and (min-height:660px) {
-    .st-key-queue_table {height:clamp(170px,calc(100dvh - 405px),480px);}
+    .st-key-queue_table {height:clamp(150px,calc(100dvh - 445px),480px);}
     [data-testid="stForm"] [data-testid="stVerticalBlock"] {gap:.55rem;}
-    [data-testid="stForm"] button p {font-size:.85rem;}
+    [data-testid="stForm"] button p {font-size:.8rem;}
+    [data-testid="stForm"] button {padding-inline:.35rem;}
+    [data-testid="stForm"] [data-testid="stHorizontalBlock"] {gap:.6rem;}
 }
 @media (max-width:800px) {
     .stApp:has(button[aria-label="Expand sidebar"]) .st-key-workspace_header {padding-left:0;}
-    .review-grid {min-width:900px;}
+    .review-grid {min-width:750px;}
 }
 @media (pointer: fine) {
     body, body * {cursor: var(--arrow) !important;}
@@ -214,7 +257,6 @@ _DARK_CSS = """
 .stApp button:not(:disabled):hover:is([data-testid^="stBaseButton-secondary"],[data-testid="stPopoverButton"])
     {background:var(--rim);color:var(--ink);}
 .stApp .st-key-reset_button button {background:var(--danger);color:var(--danger-ink);}
-.stApp .st-key-theme_switch button {background:linear-gradient(125deg,var(--rim),var(--glass));}
 :is([data-testid="stNumberInputContainer"],[data-testid="stNumberInputContainer"] button,
     [data-testid="stFileUploaderDropzone"],[data-testid="stFileUploaderDropzone"] button,
     [data-testid="stPopoverBody"] button) {background:var(--field);color:var(--ink);}
@@ -230,7 +272,9 @@ button[aria-label$="sidebar"]::before {filter:brightness(1.7);}
 """
 
 
-def apply_theme(dark, wordmark):
+@lru_cache(maxsize=2)
+def _theme_styles(dark):
+    wordmark, _ = load_brand_images(Path(__file__).resolve().parents[1] / "logo.png")
     logo = BytesIO()
     wordmark.resize((312, 100)).save(logo, format="PNG")
     logo_url = b64encode(logo.getvalue()).decode("ascii")
@@ -265,4 +309,8 @@ def apply_theme(dark, wordmark):
     }
     variables += "".join(f"--{name}: {value};" for name, value in cursors.items())
     styles = _CSS + (_DARK_CSS if dark else "")
-    st.markdown(f"<style>:root {{{variables}}}{styles}</style>", unsafe_allow_html=True)
+    return f"<style>:root {{{variables}}}{styles}</style>"
+
+
+def apply_theme(dark):
+    st.markdown(_theme_styles(dark), unsafe_allow_html=True)

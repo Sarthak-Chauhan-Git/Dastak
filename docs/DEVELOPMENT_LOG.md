@@ -70,8 +70,11 @@ One entry per task; short reasons only. Read with [roadmap](ROADMAP.md) and [dec
 | DAS-062 | Align geography preview and evaluator | Completed | 6 | 2026-12-29 |
 | DAS-063 | Prepare placement report and demo | Completed | 6 | 2026-12-29 |
 | DAS-064 | Package the local demo with Docker | Completed | 6 | 2026-12-29 |
-| DAS-065 | Prepare Render deployment | In progress | 27 | 2026-12-29 |
-| DAS-066 | Restore live model verification | In progress | 2 | 2026-12-29 |
+| DAS-065 | Prepare Render deployment | Completed | 27 | 2026-12-29 |
+| DAS-066 | Restore live model verification | Completed | 2 | 2026-12-29 |
+| DAS-067 | Stabilize model insights and theme switching | Completed | 3 | 2026-12-29 |
+| DAS-068 | Finalize the portfolio demo | Completed | 21 | 2026-12-29 |
+| DAS-069 | Publish and verify portfolio release | In progress | 0 | 2026-12-29 |
 
 ## DAS-001 — Initial repository and Python environment
 
@@ -1638,16 +1641,16 @@ One entry per task; short reasons only. Read with [roadmap](ROADMAP.md) and [dec
 
 - **Tracking update** docs/DEVELOPMENT_LOG.md.
 - **Verification** 85 tests passed. Ruff and git diff --check passed. The local image returned ok on port 8513 with PORT=10000. AppTest scored 24 synthetic orders across seven models under a 512 MiB limit. Peak process RSS was 268 MiB. The queue and insights rendered successfully. A clean staged Git export also built and passed all seven scoring checks with 24 orders under 512 MiB.
-- **Limitation** Single-session verification only. Render account authorization is pending.
-- **Commit** Pending commit.
+- **Limitation** Single-session verification only. The initial release required the DAS-066 integrity fix.
+- **Commit** c0df56e.
 - **Suggested commit** `feat: publish self-contained Dastak demo for Render`
-- **Next step** Authorize the Render Blueprint, then verify a public demo using synthetic orders.
+- **Next step** DAS-066 — Verify the live demo and resolve the manifest mismatch.
 
 ---
 
 ## DAS-066 — Restore live model verification
 
-- **Status** In progress on 2026-12-29. Live retest pending.
+- **Status** Completed on 2026-12-29. Live retest passed.
 - **Why now** Render served c0df56e and returned ok for health, but scoring and insights failed.
 - **Why needed** Git normalized the prepared manifest to LF, changing its SHA-256. All four source hashes matched.
 - **Result** Restored the exact manifest bytes. The earlier Windows checkout test missed the Git blob mismatch.
@@ -1660,9 +1663,83 @@ One entry per task; short reasons only. Read with [roadmap](ROADMAP.md) and [dec
 
 - **Tracking update** docs/DEVELOPMENT_LOG.md.
 - **Verification** Git archive hash matched. Docker build and AppTest passed with 24 synthetic orders, seven models, queue and insights under 512 MiB.
-- **Commit** Pending commit.
+- **Commit** 25e3bd8.
 - **Suggested commit** fix: preserve exact training manifest bytes for Render
-- **Next task** Verify live scoring, queue and insights after redeployment.
+- **Live verification** https://dastak-order-review.onrender.com returned ok for health. The Streamlit session scored DEMO-01 at 29.0% and displayed rank 1 of 1, pending review, and 1/1 mapped in the queue. Insights returned 93 known late orders selected and 33.45% conditional recall. The browser stalled during navigation, so the retest used the Streamlit protocol.
+- **Next task** Rehearse the placement demo using synthetic orders and explain score versus rank.
+
+## DAS-067 — Stabilize model insights and theme switching
+
+- **Status** Completed locally on 2026-12-29.
+- **Why now** The comparison and theme controls felt unstable during the demo.
+- **Why needed** Keep metric values visible while toggling themes.
+- **Result** Reused metrics until artifact modification times change, stabilized the theme button, and widened the responsive comparison dialog.
+- **Feature files changed** 3.
+
+| File | Action | Reason |
+|---|---|---|
+| dashboard/app.py | Modified | Cache verified comparisons, keep a fixed toggle label and widen the dialog. |
+| dashboard/theme.py | Modified | Cache styles, smooth the switch and improve table fit and contrast. |
+| tests/unit/test_dashboard_navigation.py | Modified | Check metric stability and all model rows across theme changes. |
+
+- **Tracking update** docs/DEVELOPMENT_LOG.md, including the pre-existing DAS-065 and DAS-066 live verification edits.
+- **Verification** 85 pytest tests passed. Ruff passed. Local browser on port 8515 showed all seven rows with a 680 by 446 px dialog and no overflow in both themes. The initial local server failed to respond and the second lacked PYTHONPATH. The working launch used src and the repository root.
+- **Limitation** Browser verification covered one desktop viewport. Render still runs the previous version.
+- **Commit** Pending commit.
+- **Suggested commit** fix: stabilize theme switching and model comparisons
+- **Next task** Publish the tested UI and check the Render demo.
+
+## DAS-068 — Finalize the portfolio demo
+
+- **Status** Completed locally on 2026-12-29.
+- **Why now** The hosted service and earlier documentation had diverged.
+- **Why needed** Make the demo reproducible and understandable for reviewers.
+- **Result** Updated the portfolio documentation, help, sample workflow and queue. Prepared a LinkedIn draft and three browser screenshots.
+- **Feature files changed** 21. Includes three files with earlier DAS-067 changes.
+
+| File | Action | Reason |
+|---|---|---|
+| README.md | Modified | Lead with the live demo, results and fresh-clone instructions. |
+| dashboard/app.py | Modified | Add the guide and sample workflow, simplify the form and make queue columns selectable. |
+| dashboard/theme.py | Modified | Style the guide and improve desktop table and form fit. |
+| Dockerfile | Modified | Include the synthetic CSV in the development container. |
+| Dockerfile.render | Modified | Include the sample in the hosted build. |
+| deploy/README.md | Modified | Connect the public assets to the hosted workspace. |
+| docs/ARCHITECTURE.md | Modified | Separate training inputs from inference assets. |
+| docs/DECISION_LOG.md | Modified | Record the sample and queue design tradeoffs. |
+| docs/FROZEN_MODEL_POLICY.md | Modified | Distinguish local training outputs from the curated copy. |
+| docs/LOGISTICS_BENCHMARK.md | Modified | Link the subsequent ablations and current results. |
+| docs/LOGISTICS_DASHBOARD.md | Modified | Document the help icon, sample and compact queue. |
+| docs/LOGISTICS_DIAGNOSTICS.md | Modified | Label the historical 90-selection run. |
+| docs/MODEL_CARD.md | Modified | Identify the published time-only comparison. |
+| docs/README.md | Modified | Link the live demo and current research report. |
+| docs/RENDER.md | Modified | Record hosting verification and exact-byte requirements. |
+| docs/REPORT/README.md | Modified | Explain the sample walkthrough and hosted option. |
+| docs/ROADMAP.md | Modified | Mark deployment verified and separate future research. |
+| docs/SPLIT_POLICY.md | Modified | Clarify the historical split policy. |
+| docs/TRAINING_PIPELINE.md | Modified | Connect preprocessing to the later classifiers. |
+| scripts/prepare_render.py | Modified | Correct the bundle description. |
+| tests/unit/test_dashboard_navigation.py | Modified | Test sample scoring and optional columns. |
+
+- **Tracking update** docs/DEVELOPMENT_LOG.md.
+- **Local cleanup** Moved ignored artifacts/das066/, artifacts/das066.zip, artifacts/render-git-check/ and artifacts/render-hnuu4nb0/ to a local build archive outside the repository. These were temporary deployment copies. No tracked files were deleted.
+- **External deliverables** Created LinkedIn-post.txt, 01-Assessment.jpg, 02-Review-queue.jpg, 03-Model-insights.jpg and Dastak-LinkedIn.zip outside Git for the launch draft.
+- **Verification** Checked local references in 32 Markdown and HTML documents. No broken local file links. The preview manifest matched its expected hash. Ruff passed. One full run failed the sample test during a slow session. The focused rerun passed and the final full run passed all 86 tests. The Render Dockerfile built successfully and scored the 24 bundled orders with seven pipelines under 512 MiB. The 1280 × 720 browser check confirmed hover, keyboard activation, the queue and model insights. The ZIP passed its integrity check.
+- **Limitations** The final UI is local. The hosted build still uses the previous release. The desktop check did not cover touch devices.
+- **Commit** Pending commit.
+- **Suggested commit** feat: finalize Dastak portfolio demo and documentation
+- **Next task** Publish the verified changes and confirm the live sample workflow.
+
+## DAS-069 — Publish and verify portfolio release
+
+- **Status** In progress on 2026-12-29.
+- **Why now** The local portfolio build passed the release checks.
+- **Why needed** Make the sample workflow available from the public README.
+- **Feature files changed** 0. This release publishes the reviewed DAS-067 and DAS-068 changes.
+- **Tracking update** docs/DEVELOPMENT_LOG.md.
+- **Verification** Local tests, lint and the 512 MiB Docker smoke test passed. Live verification pending.
+- **Commit** Pending commit.
+- **Next task** Check the deployed help, sample queue and model insights.
 
 ## Entry template — append for each new task
 

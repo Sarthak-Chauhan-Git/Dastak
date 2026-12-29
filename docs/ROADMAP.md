@@ -11,16 +11,16 @@
 
 - [x] Package the local demo with Docker Compose.
 
-## Next milestones
+- [x] Deploy and verify the [public Render service](https://dastak-order-review.onrender.com) with a synthetic order.
+- [x] Document the [demo and validation findings](REPORT/README.md).
+- [x] Audit [feature availability](INDEPENDENT_EVALUATION.md) and prepare an independent evaluation path.
+- [x] Add in-app guidance, a built-in sample and a compact queue locally.
 
-- [ ] Verify the public Render service using the synthetic demo.
+## Future research
 
-- [x] Audit available source evidence and document unresolved timing assumptions. See [the audit](INDEPENDENT_EVALUATION.md).
 - [ ] Verify seller assignment, product attributes and promise revisions with timestamped source records.
-- [x] Prepare a guarded independent evaluation path.
 - [ ] Obtain an independent evaluation period and measure ranking, calibration and unknown-outcome coverage.
 - [ ] Decide whether calibration and a separately versioned model are justified.
 - [ ] Add persistent review history and operational monitoring if the demo requires them.
-- [x] Document a reproducible demo and validation findings in the [report](REPORT/README.md).
 
-A production service, cloud deployment and automated retraining remain outside the current scope. Historical milestone details are in the development log.
+The hosted demo uses a fixed research model. Production integration and automated retraining remain outside the current scope. Historical milestone details are in the development log.

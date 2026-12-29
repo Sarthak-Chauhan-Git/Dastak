@@ -1,11 +1,13 @@
 # Render deployment for the Dastak research demo
 
+The [public service](https://dastak-order-review.onrender.com) passed its health, scoring, queue and insights checks on 2026-12-29. The [development log](DEVELOPMENT_LOG.md) records the manifest integrity fix.
+
 ## Build locally
 
 The public repository includes the 13 required model and metadata files and
-the compact ZIP lookup under deploy/. Build from a clean checkout with Docker
+the compact ZIP lookup under deploy/. The image also includes the synthetic walkthrough CSV. Build from a clean checkout with Docker
 Desktop in Linux mode. The Dockerfile preserves source paths for the model
-integrity checks. No local database, raw dataset or extra mounts are needed.
+integrity checks. Keep the prepared manifest byte-for-byte intact. Git attributes exempt that file from line-ending conversion. No local database, raw dataset or extra mounts are needed.
 
 ~~~powershell
 docker build -f Dockerfile.render -t dastak:render .

@@ -1,5 +1,7 @@
 # Dastak documentation
 
+[Live demo](https://dastak-order-review.onrender.com) · [Repository overview](../README.md)
+
 ## Start here
 
 - [Final research report and demo](REPORT/README.md)
@@ -16,10 +18,12 @@
 - [Feature and label contract](FEATURE_CONTRACT.md)
 - [Training pipeline and preprocessing](TRAINING_PIPELINE.md)
 - [Logistics benchmark](LOGISTICS_BENCHMARK.md)
-- [Feature diagnostics](LOGISTICS_DIAGNOSTICS.md)
+- [Historical DAS-042 feature diagnostics](LOGISTICS_DIAGNOSTICS.md)
 - [Independent evaluation and availability audit](INDEPENDENT_EVALUATION.md)
 
 ## Learning and research
+
+The early reports describe their original cohorts. Use the [DAS-061 report](REPORT/README.md) for current preview metrics.
 
 - [Baseline research history](BASELINE_RESEARCH.md)
 - [Time-only model card](MODEL_CARD.md)

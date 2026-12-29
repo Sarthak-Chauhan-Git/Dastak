@@ -4,7 +4,7 @@
 
 Version `dastak-logistic-v1` uses logistic regression with `max_iter=1000` and seed 42. Fit the complete feature and preprocessing pipeline on valid, mature approvals before 2018-04-01. Validation through 2018-05-31 selected the candidate. Keep the training-only fit to preserve the evaluated policy. Inputs are approval and purchase timestamps and the promised delivery date. The original-promise assumption remains unverified.
 
-The local artifact contains the fitted pipeline and a manifest with the model hash, source hashes, environment versions, training fingerprint and policy. Store it under ignored `artifacts/`. Load only trusted local joblib files. Hashes detect changes and do not authenticate untrusted files.
+The local artifact contains the fitted pipeline and a manifest with the model hash, source hashes, environment versions, training fingerprint and policy. Store training outputs under ignored `artifacts/`. The curated [demo bundle](../deploy/README.md) includes a copy of the frozen comparison pipeline. Load only trusted local joblib files. Hashes detect changes and do not authenticate untrusted files.
 
 ## Held-out policy
 

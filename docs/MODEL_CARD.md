@@ -6,7 +6,7 @@
 
 The fitted pipeline uses approval-to-purchase lag, cyclical approval hour and weekday, and promised lead days. The promise is assumed to be the original purchase-time promise. The extract has no revision history. Preprocessing is fitted on 60,442 valid mature orders approved before 2018-04-01. Logistic regression uses `max_iter=1000` and seed 42. Model selection used April–May validation. No calibration was fitted.
 
-The trusted local artifact is `artifacts/models/dastak_logistic_v1/pipeline.joblib`. Its adjacent manifest records hashes, versions and policy. The artifact is ignored by Git. See [the frozen policy](FROZEN_MODEL_POLICY.md) for reproduction and limitations.
+The trusted local artifact is `artifacts/models/dastak_logistic_v1/pipeline.joblib`. Its adjacent manifest records hashes, versions and policy. Local training outputs are ignored by Git. The [public demo bundle](../deploy/README.md) includes the frozen v1 comparison model. See [the frozen policy](FROZEN_MODEL_POLICY.md) for reproduction and limitations.
 
 ## Data and boundaries
 

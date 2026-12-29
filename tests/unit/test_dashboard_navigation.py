@@ -26,9 +26,9 @@ def test_navigation_queue_pagination_and_reset():
     click(app, "Queue")
     assert app.title[0].value == "Review queue"
     click(app, "Assess")
-    click(app, "Dark mode")
+    click(app, "Toggle theme")
     assert app.session_state["dark_mode"] is True
-    click(app, "Light mode")
+    click(app, "Toggle theme")
     assert app.session_state["dark_mode"] is False
     click(app, "CSV upload")
     assert len(app.file_uploader) == 1
@@ -65,4 +65,30 @@ def test_navigation_queue_pagination_and_reset():
     click(app, "Reset session")
     assert not app.session_state.get("unified_orders", [])
     click(app, "Model insights")
+    metrics = [metric.value for metric in app.metric]
+    assert len(metrics) == 4
+    click(app, "Toggle theme")
+    assert app.session_state["dark_mode"] is True
+    assert [metric.value for metric in app.metric] == metrics
     click(app, "Compare all metrics")
+    comparison = next(item.proto.body for item in app.get("html") if "metrics-grid" in item.proto.body)
+    assert comparison.count("<tr") == len(MODEL_SPECS) + 1
+    click(app, "Toggle theme")
+    assert app.session_state["dark_mode"] is False
+    assert [metric.value for metric in app.metric] == metrics
+
+
+def test_sample_orders_and_queue_details(monkeypatch):
+    monkeypatch.setenv("DASTAK_ZIP_LOOKUP", str(APP.parents[1] / "deploy/zip_medians.csv"))
+    app = AppTest.from_file(str(APP), default_timeout=30).run()
+    assert any("How to use Dastak" in item.value for item in app.markdown)
+    click(app, "CSV upload")
+    click(app, "Try 24 sample orders")
+    assert len(app.session_state["unified_orders"]) == 24
+    assert next(b for b in app.button if b.label == "Try 24 sample orders").disabled
+    click(app, "Review queue")
+    table = app.get("html")[0].proto.body
+    assert "DEMO-19" in table and "38.1%" in table
+    assert "Promise days" not in table
+    app.toggle(key="show_all_columns").set_value(True).run()
+    assert "Promise days" in app.get("html")[0].proto.body

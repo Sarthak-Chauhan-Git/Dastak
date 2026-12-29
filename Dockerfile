@@ -9,6 +9,7 @@ COPY dashboard/ ./dashboard/
 COPY sql/ ./sql/
 COPY .streamlit/ ./.streamlit/
 COPY logo.png ./
+COPY docs/REPORT/demo_orders.csv ./docs/REPORT/
 
 USER 10001:10001
 ENV HOME=/tmp

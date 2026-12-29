@@ -1,4 +1,6 @@
-# DAS-040 training pipeline
+# Training pipeline
+
+DAS-040 introduced the preprocessing workflow. The [current DAS-061 report](REPORT/README.md) describes the fitted preview and its validation results.
 
 ## Flow
 
@@ -13,8 +15,7 @@ PostgreSQL approval-time snapshot
 ```
 
 The feature snapshot remains experimental. Seller assignment, product attributes
-and location revision timing are unverified. No classifier is trained in DAS-040.
-The frozen v1 model and DAS-039 artifacts remain unchanged.
+and location revision timing are unverified. DAS-040 prepared the data. Subsequent benchmarks trained the classifiers.
 
 ## Leakage controls
 

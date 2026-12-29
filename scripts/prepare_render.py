@@ -1,4 +1,4 @@
-"""Build a local, ignored asset bundle for a prebuilt Render image."""
+"""Build a local, ignored asset bundle for the self-contained Render build."""
 
 import csv
 import shutil

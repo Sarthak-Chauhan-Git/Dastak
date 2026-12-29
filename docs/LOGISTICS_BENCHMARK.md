@@ -1,5 +1,7 @@
 # DAS-041 logistics model benchmark
 
+This benchmark predates the [DAS-061 geography preview](REPORT/README.md). Its full logistic candidate remains available for comparison.
+
 ## Conclusion
 
 Logistic regression is the provisional winner for daily review ranking. It selected
@@ -39,7 +41,7 @@ average precision and Brier calculations.
   overfitting. Further experiments could tune regularization and temporal
   early stopping.
 - The difference from v1 includes new features and preprocessing changes.
-  An ablation study is needed to isolate the value of geography or products.
+  See the [subsequent ablation](LOGISTICS_DIAGNOSTICS.md) and [current report](REPORT/README.md).
 
 ## Method and limitations
 

@@ -22,7 +22,7 @@ from dashboard.unified_orders import (
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MODEL = next(iter(MODEL_SPECS))
 
-wordmark, favicon = load_brand_images(ROOT / "logo.png")
+_, favicon = load_brand_images(ROOT / "logo.png")
 st.set_page_config(page_title="Dastak | Order workspace", page_icon=favicon, layout="wide", initial_sidebar_state="auto")
 
 
@@ -85,13 +85,13 @@ def item_fields(generation):
                                  index=STATES.index(item.get("seller_state", "SP")), key=prefix+"state")
     qty = columns[3].number_input("Quantity :red[*]", min_value=1, value=item.get("quantity", 1),
                                   step=1, key=prefix+"qty")
-    previous, next_item, add, details, remove = st.columns([1, 1, 1.2, 2, 1.1])
+    previous, next_item, add, details, remove = st.columns([1.25, 1, 1.25, 1.65, 1.2])
     back = previous.form_submit_button("Previous", disabled=index == 0, width="stretch")
     forward = next_item.form_submit_button("Next", disabled=index == len(drafts)-1, width="stretch")
     append = add.form_submit_button("Add item", width="stretch")
     delete = remove.form_submit_button("Remove", disabled=len(drafts) == 1, width="stretch")
     values = {"seller_reference": seller, "seller_zip": zip_code, "seller_state": state, "quantity": qty}
-    with details.popover("Product details (optional)", width="stretch"):
+    with details.popover("Product details", width="stretch"):
         st.caption("Enter values for one unit. Leave unknown values blank.")
         values["category"] = st.text_input("Category", item.get("category", ""),
                                            placeholder="computers", key=prefix+"category")
@@ -133,8 +133,8 @@ def assessment():
         st.markdown("#### Order details & schedule")
         a, b, c, d = st.columns(4)
         reference = a.text_input("Order reference :red[*]", placeholder="ORD-001", key=f"ref_{generation}")
-        area = b.text_input("Area or city (optional)", key=f"area_{generation}")
-        customer_zip = c.text_input("Customer ZIP / CEP :red[*]", placeholder="20040", key=f"zip_{generation}")
+        area = b.text_input("Area or city", placeholder="Optional", key=f"area_{generation}")
+        customer_zip = c.text_input("Customer ZIP :red[*]", placeholder="20040", key=f"zip_{generation}")
         customer_state = d.selectbox("Customer state :red[*]", STATES, index=STATES.index("RJ"),
                                      key=f"state_{generation}")
         a, b, c, d = st.columns(4)
@@ -166,6 +166,10 @@ def assessment():
 def csv_panel(generation):
     with st.container(key="csv_panel"):
         st.markdown("#### Batch assessment")
+        sample = ROOT / "docs/REPORT/demo_orders.csv"
+        if st.button("Try 24 sample orders", disabled=bool(st.session_state.get("unified_orders")),
+                     help="Available in an empty session. The sample contains fictional orders."):
+            assess_csv(sample)
         example = {
             "order_reference": "ORD-002", "order_purchase_timestamp": "2018-04-20T10:30:00",
             "order_approved_at": "2018-04-20T12:00:00",
@@ -182,14 +186,18 @@ def csv_panel(generation):
         st.caption("Repeat the order header for each item. ZIP values should retain leading zeros.")
         upload = st.file_uploader("Upload orders CSV", type=["csv"], key=f"csv_{generation}")
         if upload is not None and st.button("Assess CSV", type="primary"):
-            try:
-                frame = pd.read_csv(upload, dtype=str, keep_default_na=False)
-                orders, errors = group_csv(frame)
-                add_orders(orders)
-                st.session_state["input_notice"]["errors"].extend(errors)
-                st.rerun()
-            except (ValueError, pd.errors.ParserError, UnicodeError) as exc:
-                st.toast(str(exc), icon="⚠️", duration="long")
+            assess_csv(upload)
+
+
+def assess_csv(source):
+    try:
+        frame = pd.read_csv(source, dtype=str, keep_default_na=False)
+        orders, errors = group_csv(frame)
+        add_orders(orders)
+        st.session_state["input_notice"]["errors"].extend(errors)
+        st.rerun()
+    except (OSError, ValueError, pd.errors.ParserError, UnicodeError) as exc:
+        st.toast(str(exc), icon="⚠️", duration="long")
 
 
 def latest_result(rows):
@@ -218,13 +226,14 @@ def latest_result(rows):
         distance_label = "Mean mapped distance" if latest.get("Missing coordinates") else "Straight-line distance"
         st.write(f'{distance_label} · {distance} km' if distance is not None
                  else "Straight-line distance · Unknown")
+        items, sellers = latest["Items"], latest["Sellers"]
         st.caption(f'{latest["Customer state"]} · {latest["Promise days"]} promised days · '
-                   f'{latest["Items"]} items · {latest["Sellers"]} sellers')
+                   f'{items} item{"s" if items != 1 else ""} · {sellers} seller{"s" if sellers != 1 else ""}')
         coverage = latest["Location coverage"]
         if latest.get("Missing coordinates"):
             coverage += " · " + latest["Missing coordinates"]
         st.caption(coverage)
-        st.caption("Scores are uncalibrated. Rank compares session orders on the same approval day.")
+        st.caption("Rank compares orders approved on the same day. Scores are uncalibrated.")
 
 
 @st.fragment
@@ -266,9 +275,10 @@ def queue(rows):
     page = min(st.session_state.get("unified_page", 0), pages - 1)
     visible = filtered.iloc[page * size:(page + 1) * size].copy()
     visible["Risk"] = visible.Score.map("{:.1%}".format)
-    columns = ["Rank", "Order", "Area", "Approved", "Risk", "Review", "Status",
-               "Class at 0.5", "Customer state", "Distance km", "Items", "Sellers", "Promise days",
-               "Location coverage"]
+    columns = ["Rank", "Order", "Approved", "Risk", "Review", "Status", "Class at 0.5",
+               "Distance km", "Location coverage"]
+    if st.session_state.get("show_all_columns"):
+        columns.extend(["Area", "Customer state", "Items", "Sellers", "Promise days"])
     with st.container(key="queue_table"):
         table = visible[columns].to_html(index=False, escape=True, border=0, classes="review-grid")
         st.html(table)
@@ -291,6 +301,7 @@ def queue(rows):
             st.session_state["unified_reviewed"] = sorted(reviewed)
             st.rerun(scope="fragment")
     with st.popover("Session controls"):
+        st.toggle("Show all columns", key="show_all_columns")
         if st.checkbox("Confirm clearing the session") and st.button("Clear session queue"):
             for key in ("unified_orders", "unified_scores", "unified_reviewed", "latest_ref"):
                 st.session_state.pop(key, None)
@@ -301,8 +312,23 @@ def change_page(delta):
     st.session_state["unified_page"] = max(0, st.session_state.get("unified_page", 0) + delta)
 
 
+@st.cache_data(show_spinner=False, max_entries=2)
+def comparison_metrics(artifact_version):
+    """Reuse the validated comparison until a model or its metadata changes."""
+    return {label: model_metrics(label) for label in MODEL_SPECS}
+
+
 def insights(name):
-    metrics_by_model = {label: model_metrics(label) for label in MODEL_SPECS}
+    paths = (
+        "experiments/logistics_das041/metrics.json",
+        "experiments/logistics_das061/metrics.json",
+        "experiments/logistics_das061_diagnostics/diagnostics.json",
+        "experiments/logistics_das061_diagnostics/preview_manifest.json",
+        "experiments/logistics_das061_diagnostics/time_geo_preview.joblib",
+        "prepared/logistics_das061/manifest.json",
+    )
+    version = tuple((ROOT / "artifacts" / path).stat().st_mtime_ns for path in paths)
+    metrics_by_model = comparison_metrics(version)
     m = metrics_by_model[name]
     a, b, c, d = st.columns(4)
     a.metric("Known late selected", m["reviewed_known_late"])
@@ -327,11 +353,11 @@ def insights(name):
     )
     st.markdown('<div class="d-comparison"><h4>Known late orders selected</h4>'
                 + bars + "</div>", unsafe_allow_html=True)
-    if st.button("Compare all metrics"):
+    if st.button("Compare all metrics", key="compare_metrics"):
         compare_metrics(comparisons)
 
 
-@st.dialog("Model comparison", width="small")
+@st.dialog("Model comparison", width=680)
 def compare_metrics(comparisons):
     table = comparisons.to_html(index=False, border=0, classes="metrics-grid",
                                 float_format=lambda value: f"{value:.5f}")
@@ -361,7 +387,7 @@ def confirm_reset():
 
 dark = st.session_state.get("dark_mode", False)
 view = st.session_state.get("workspace", "Order assessment")
-apply_theme(dark, wordmark)
+apply_theme(dark)
 
 views = ("Order assessment", "Review queue", "Model insights")
 with st.sidebar:
@@ -393,10 +419,21 @@ with st.container(key="mobile_nav"):
                   on_click=set_state, args=("workspace", label))
 
 with st.container(key="workspace_header"):
-    heading, switch = st.columns([7, 1], vertical_alignment="center")
+    heading, guide, switch = st.columns([7, 1, 1], vertical_alignment="center")
     heading.title(view)
-    switch.button("Light mode" if dark else "Dark mode", key="theme_switch",
-                  on_click=toggle_theme)
+    guide.markdown(
+        '<div class="workspace-help"><details><summary aria-label="How to use Dastak" '
+        'aria-controls="workspace-instructions">i</summary></details>'
+        '<div id="workspace-instructions" class="help-panel"><strong>How to use Dastak</strong>'
+        '<p>Dastak ranks approved orders by late-delivery risk so you can decide which to review first.</p>'
+        '<ol><li>Enter an order or choose CSV upload and try the 24 sample orders.</li>'
+        '<li>Open Review queue and set your daily capacity. Rank 1 has the highest score that day.</li>'
+        '<li>Mark orders reviewed or export the list. Model insights compares historical results.</li></ol>'
+        '<p>Scores are uncalibrated. The queue lasts only for this session.</p></div></div>',
+        unsafe_allow_html=True,
+    )
+    switch.button("Toggle theme", key="theme_switch", on_click=toggle_theme,
+                  help="Switch between light and dark mode")
 
 @st.dialog("Orders requiring attention")
 def show_errors(errors):

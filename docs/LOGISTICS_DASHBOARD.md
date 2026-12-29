@@ -1,6 +1,8 @@
 # Unified Dastak order workspace
 
-## Docker
+For a fresh clone, follow the [self-contained Docker instructions](RENDER.md). The development options below use local training artifacts.
+
+## Docker Compose with local assets
 
 Use Docker Desktop with Linux containers. Start in the repository root.
 The image contains the application, SQL, Python dependencies, branding and
@@ -56,9 +58,8 @@ The header uses the supplied logo.png. Its transparent margins are cropped for d
 ## Navigation and session controls
 
 Use the sidebar on desktop or the bottom navigation on mobile. Open the
-sidebar menu for the scoring model, About and reset controls. Click the logo to open or close the sidebar. The theme switch stays in the header. Submission feedback appears in popups.
-At 1100 × 660 or larger, the workspace stays fixed and long queues scroll
-inside the table. Smaller windows allow page scrolling.
+sidebar menu for the scoring model, About and reset controls. Click the logo to open or close the sidebar. Hover over the information icon for help. Click, tap or press Enter on the focused icon to keep it open. The theme switch stays in the header. Submission feedback appears in popups.
+Large desktop layouts keep the assessment and queue fixed. The queue table scrolls internally. Insights and smaller screens allow page scrolling.
 Choose Single order or CSV upload. The result card shows the full score
 as a percentage. The bar fills at 20% and the diagnostic class uses 50%.
 Review priority follows the daily rank and capacity. Confirming reset
@@ -84,7 +85,7 @@ Unseen categories are handled by the fitted encoder.
 
 ## CSV
 
-Download the itemized template in the assessment workspace. Repeat the order
+In an empty session, select **Try 24 sample orders** to load the built-in synthetic CSV. For your own data, download the itemized template in the assessment workspace. Repeat the order
 header on each item row. Rows sharing an order reference must have identical
 headers and area. Keep ZIPs as text to preserve leading zeros. The previous
 single-seller template is also accepted.
@@ -95,7 +96,7 @@ The queue ranks all session orders by approval day and selected model before
 applying filters. Switching models recalculates the entire queue with that
 model. Adjust daily capacity, filter by date, area or state, search, paginate,
 mark reviewed and export the filtered list. Session controls can clear the queue.
-The insights view shows saved validation metrics for the selected model.
+The compact queue shows rank, reference, approval date, score, review decision, status, class, distance and coverage. Use **Session controls → Show all columns** for the remaining details. The insights view shows saved validation metrics for the selected model.
 
 ## Location coverage
 
@@ -106,7 +107,7 @@ occur when both prefixes share the same coordinates.
 
 ## Limitations
 
-This is a local research workspace. ZIP distances use straight-line distances
+The hosted and local workspaces use the same research pipeline. ZIP distances use straight-line distances
 between median coordinates. Seller assignment timing and location revisions are
 unverified. States are entered by the user and are not checked against ZIPs.
 The score is uncalibrated. The displayed class uses a 0.5 diagnostic threshold

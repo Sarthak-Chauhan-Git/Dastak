@@ -110,3 +110,7 @@ contains the curated model files and ZIP medians needed for inference. This
 simplifies portfolio updates and makes the assets downloadable. A private
 registry would limit direct downloads and require a separate publishing step.
 The raw dataset and row-level experiment outputs stay local.
+
+## 2026-12-29 — Make the demo reproducible from the workspace
+
+Use the same synthetic CSV and validation path for the built-in example and uploaded files. The sample button is available only in an empty session to avoid overwriting user orders. A compact queue prioritizes ranking and review status. Session controls expose all columns. The alternative of always displaying 14 columns caused broken labels on a 1280 px screen.

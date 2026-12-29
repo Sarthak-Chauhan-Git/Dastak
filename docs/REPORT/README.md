@@ -4,8 +4,8 @@
 
 ## Three-minute walkthrough
 
-1. Start the local app using the [self-contained Docker image](../RENDER.md) or the [development setup](../LOGISTICS_DASHBOARD.md). Use a fresh session with **Time + geography** selected.
-2. Open **Order assessment â†’ CSV upload**. Upload demo_orders.csv and select **Assess CSV**. The 24 fictional orders share one approval day. All have mapped ZIPs.
+1. Open the [hosted demo](https://dastak-order-review.onrender.com) or start the [local Docker image](../RENDER.md). Use a fresh session with **Time + geography** selected.
+2. Open **Order assessment â†’ CSV upload**. Choose **Try 24 sample orders** in the updated app, or upload demo_orders.csv and select **Assess CSV**. The 24 fictional orders share one approval day. All have mapped ZIPs.
 3. Open **Review queue**. Set daily capacity to 20 and rows per page to 20. DEMO-19 ranks first at about 38.1%. All 24 diagnostic classes read On time. The queue still identifies 20 orders for review.
 4. Turn on **Within review budget only**. The four orders outside the budget disappear. Lower capacity to five and check that the first five retain their ranks. Mark an order reviewed and export the filtered queue.
 5. Open **Model insights**. Explain that the figures come from historical validation. The synthetic orders have no outcomes and contribute no performance metrics.
